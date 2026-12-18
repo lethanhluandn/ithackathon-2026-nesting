@@ -28,6 +28,7 @@ def _find_b_python():
 
 B_PY = _find_b_python()
 STOP2_FLOOR = float(os.environ.get("ABSTOP_FLOOR", "0.1"))
+A_STALL_STOP = os.environ.get("A_STALL_STOP", "0") == "1"
 NO_WINDOW = 0x08000000 if os.name == "nt" else 0     # CREATE_NO_WINDOW: không bật cửa sổ console khi chạy từ ứng dụng
 
 
@@ -138,7 +139,9 @@ def run(inp_path, out_path, time_limit=120.0, workers=4, seed=0, use_a=True, raw
             lb = last["B"][1]
             if now - lb >= max(STOP2_FLOOR * time_limit, lb):
                 reason = "B hết cải thiện sau khi A xong"; break
-        if "A" in alive and "B" not in alive:
+        # Số bộ được chấm trước, thời gian chỉ phân định khi hòa: B xong trước thì A cứ chạy tiếp tới khi tự dừng
+        # (đủ STOP_FAILS lần hỏng ở n+1, hoặc đạt n_max) hoặc hết giờ. A_STALL_STOP=1 để dùng lại luật im lặng cũ.
+        if A_STALL_STOP and "A" in alive and "B" not in alive:
             la = last["A"][1] if last["A"] else 0.0
             if now - la >= max(0.25 * time_limit, la):
                 reason = "A hết cải thiện sau khi B xong"; break
