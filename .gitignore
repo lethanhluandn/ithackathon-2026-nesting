@@ -12,6 +12,7 @@ nesting/*.obj
 *.ckpt.jsonl
 data/
 results/ml_train_labels.jsonl
+results/ml_train_synthetic_circles.jsonl
 results/*.real.json
 results/*.out.json
 results/layout_*.json
