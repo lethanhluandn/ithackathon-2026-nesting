@@ -1,0 +1,20 @@
+{
+  "count": 40,
+  "valid_count": 40,
+  "mean_n": 19.125,
+  "mean_UB": 23.65,
+  "mean_n_over_UB": 0.8053325,
+  "mean_utilization": 0.785155,
+  "min_utilization": 0.720769,
+  "max_utilization": 0.847924,
+  "mean_time": 58.650800000000004,
+  "max_time": 60.714,
+  "total_wall_time": 298.62,
+  "config": {
+    "time_limit": 60.0,
+    "workers_per_run": 1,
+    "rotations": 4,
+    "objective": "left",
+    "simplify": 0.1
+  }
+}

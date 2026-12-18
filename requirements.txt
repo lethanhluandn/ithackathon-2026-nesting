@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic
+numpy
+shapely>=2.0
+torch
+opencv-python
+pillow
+scikit-learn

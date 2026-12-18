@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+nesting/*.dll
+nesting/*.so
+nesting/*.lib
+nesting/*.pdb
+nesting/*.exp
+nesting/*.obj
+*.tmp
+*.ckpt.jsonl
+data/
+results/ml_train_labels.jsonl
+results/*.real.json
+results/*.out.json
+results/layout_*.json

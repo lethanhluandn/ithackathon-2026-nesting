@@ -1,0 +1,4 @@
+{'idx': 400, 'old': {'n': 0, 'valid': False, 't': 77.8}, 'new': {'n': 0, 'valid': False, 't': 119.6}}
+{'idx': 200, 'old': {'n': 0, 'valid': False, 't': 66.1}, 'new': {'n': 0, 'valid': False, 't': 119.6}}
+{'idx': 825, 'old': {'n': 0, 'valid': False, 't': 47.0}, 'new': {'n': 0, 'valid': False, 't': 119.9}}
+{'idx': 300, 'old': {'n': 0, 'valid': False, 't': 76.3}, 'new': {'n': 0, 'valid': False, 't': 119.9}}

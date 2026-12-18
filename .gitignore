@@ -1,0 +1,36 @@
+# Private folders
+docstry/
+ITHackathon/
+
+# Claude Code
+.claude/
+
+# Node
+node_modules/
+dist/
+.expo/
+.next/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Env / secrets
+.env
+.env.*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Office lock files
+~$*
+
+
+# packaged data exports (large)
+export/*.zip
+writedocs/

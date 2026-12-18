@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Quyen cua cua so chinh",
+  "windows": ["main"],
+  "permissions": ["core:default", "dialog:default"]
+}

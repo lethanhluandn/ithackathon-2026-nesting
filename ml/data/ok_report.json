@@ -1,0 +1,13 @@
+{
+ "instances": 257,
+ "attempts": 4204,
+ "logistic (+r^2)": {
+  "logloss": 0.11455267872750557,
+  "accuracy": 0.9609895337773549
+ },
+ "baseline r only": {
+  "logloss": 0.24285896022136894,
+  "accuracy": 0.8996194100856327
+ },
+ "saved": true
+}

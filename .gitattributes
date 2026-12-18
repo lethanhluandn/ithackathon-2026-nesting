@@ -1,0 +1,5 @@
+# Keep the LightGBM model byte-exact: CRLF conversion on checkout breaks loading it
+ml/n_model.txt -text
+
+# Windows batch files need CRLF
+*.bat text eol=crlf

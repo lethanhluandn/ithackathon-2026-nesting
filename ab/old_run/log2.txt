@@ -1,0 +1,5 @@
+recheck {'idx': 400, 'old': {'n': 31, 'valid': True, 't': 77.8}, 'new': {'n': 31, 'valid': True, 't': 119.6}}
+recheck {'idx': 200, 'old': {'n': 20, 'valid': True, 't': 66.1}, 'new': {'n': 19, 'valid': True, 't': 119.6}}
+recheck {'idx': 825, 'old': {'n': 12, 'valid': True, 't': 47.0}, 'new': {'n': 12, 'valid': True, 't': 119.9}}
+recheck {'idx': 300, 'old': {'n': 18, 'valid': True, 't': 76.3}, 'new': {'n': 18, 'valid': True, 't': 119.9}}
+{'idx': 275, 'old': {'n': 13, 'valid': True, 't': 60.9}, 'new': {'n': 13, 'valid': True, 't': 119.6}}

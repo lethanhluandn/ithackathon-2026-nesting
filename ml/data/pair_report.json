@@ -1,0 +1,1010 @@
+{
+ "ridge + logistic C=1 @ hat-1": {
+  "cost_mean": 2.0036188780283037,
+  "cost_p90": 2.8846153846153846,
+  "attempts": 2.0739299610894943,
+  "first_fail": 0.023346303501945526,
+  "n_mae": 0.39299610894941633
+ },
+ "ridge + logistic C=1 @ hat": {
+  "cost_mean": 1.3972217279736354,
+  "cost_p90": 2.0507936507936506,
+  "attempts": 1.3929961089494163,
+  "first_fail": 0.16731517509727625,
+  "n_mae": 0.39299610894941633
+ },
+ "ridge + logistic C=1 @ ok0.8": {
+  "cost_mean": 1.8438379011171437,
+  "cost_p90": 2.8846153846153846,
+  "attempts": 1.8910505836575875,
+  "first_fail": 0.04669260700389105,
+  "n_mae": 0.39299610894941633
+ },
+ "ridge + logistic C=1 @ combo": {
+  "cost_mean": 1.5984567702119252,
+  "cost_p90": 2.0303030303030303,
+  "attempts": 1.622568093385214,
+  "first_fail": 0.07003891050583658,
+  "n_mae": 0.39299610894941633
+ },
+ "ridge + joint logistic @ hat-1": {
+  "cost_mean": 2.003186539074564,
+  "cost_p90": 2.8846153846153846,
+  "attempts": 2.0739299610894943,
+  "first_fail": 0.023346303501945526,
+  "n_mae": 0.39299610894941633
+ },
+ "ridge + joint logistic @ hat": {
+  "cost_mean": 1.393448588013725,
+  "cost_p90": 2.0476190476190474,
+  "attempts": 1.3891050583657587,
+  "first_fail": 0.16731517509727625,
+  "n_mae": 0.39299610894941633
+ },
+ "ridge + joint logistic @ ok0.8": {
+  "cost_mean": 1.8234002126347082,
+  "cost_p90": 2.881846153846154,
+  "attempts": 1.867704280155642,
+  "first_fail": 0.05058365758754864,
+  "n_mae": 0.39299610894941633
+ },
+ "ridge + joint logistic @ combo": {
+  "cost_mean": 1.5871288885109607,
+  "cost_p90": 1.9728070175438597,
+  "attempts": 1.6108949416342413,
+  "first_fail": 0.06614785992217899,
+  "n_mae": 0.39299610894941633
+ },
+ "ridge + lgbm monotone @ hat-1": {
+  "cost_mean": 2.009990966859635,
+  "cost_p90": 2.8957142857142855,
+  "attempts": 2.077821011673152,
+  "first_fail": 0.023346303501945526,
+  "n_mae": 0.39299610894941633
+ },
+ "ridge + lgbm monotone @ hat": {
+  "cost_mean": 1.4301011054055424,
+  "cost_p90": 2.0507936507936506,
+  "attempts": 1.4630350194552528,
+  "first_fail": 0.16731517509727625,
+  "n_mae": 0.39299610894941633
+ },
+ "ridge + lgbm monotone @ ok0.8": {
+  "cost_mean": 1.6238732325825613,
+  "cost_p90": 2.0303030303030303,
+  "attempts": 1.6848249027237354,
+  "first_fail": 0.07003891050583658,
+  "n_mae": 0.39299610894941633
+ },
+ "ridge + lgbm monotone @ combo": {
+  "cost_mean": 1.516843251287278,
+  "cost_p90": 2.031974921630094,
+  "attempts": 1.5680933852140078,
+  "first_fail": 0.08949416342412451,
+  "n_mae": 0.39299610894941633
+ },
+ "ridge + joint lgbm @ hat-1": {
+  "cost_mean": 2.0015920379372973,
+  "cost_p90": 2.8846153846153846,
+  "attempts": 2.0700389105058368,
+  "first_fail": 0.023346303501945526,
+  "n_mae": 0.39299610894941633
+ },
+ "ridge + joint lgbm @ hat": {
+  "cost_mean": 1.4299621393132687,
+  "cost_p90": 2.0507936507936506,
+  "attempts": 1.4669260700389104,
+  "first_fail": 0.16731517509727625,
+  "n_mae": 0.39299610894941633
+ },
+ "ridge + joint lgbm @ ok0.8": {
+  "cost_mean": 1.5697217557861347,
+  "cost_p90": 2.0283374283374282,
+  "attempts": 1.6303501945525292,
+  "first_fail": 0.07392996108949416,
+  "n_mae": 0.39299610894941633
+ },
+ "ridge + joint lgbm @ combo": {
+  "cost_mean": 1.4795718889630778,
+  "cost_p90": 1.9950980392156865,
+  "attempts": 1.5330739299610896,
+  "first_fail": 0.08171206225680934,
+  "n_mae": 0.39299610894941633
+ },
+ "ridge + catboost monotone @ hat-1": {
+  "cost_mean": 2.017159628007318,
+  "cost_p90": 2.892857142857143,
+  "attempts": 2.085603112840467,
+  "first_fail": 0.023346303501945526,
+  "n_mae": 0.39299610894941633
+ },
+ "ridge + catboost monotone @ hat": {
+  "cost_mean": 1.3933306773899778,
+  "cost_p90": 2.0507936507936506,
+  "attempts": 1.3929961089494163,
+  "first_fail": 0.16731517509727625,
+  "n_mae": 0.39299610894941633
+ },
+ "ridge + catboost monotone @ ok0.8": {
+  "cost_mean": 1.6446306208838304,
+  "cost_p90": 2.0815789473684214,
+  "attempts": 1.6770428015564203,
+  "first_fail": 0.07003891050583658,
+  "n_mae": 0.39299610894941633
+ },
+ "ridge + catboost monotone @ combo": {
+  "cost_mean": 1.483093464482082,
+  "cost_p90": 2.0297682709447415,
+  "attempts": 1.5019455252918288,
+  "first_fail": 0.07782101167315175,
+  "n_mae": 0.39299610894941633
+ },
+ "ridge + joint mlp @ hat-1": {
+  "cost_mean": 1.9935818402318328,
+  "cost_p90": 2.881846153846154,
+  "attempts": 2.062256809338521,
+  "first_fail": 0.023346303501945526,
+  "n_mae": 0.39299610894941633
+ },
+ "ridge + joint mlp @ hat": {
+  "cost_mean": 1.393438762128413,
+  "cost_p90": 2.0476190476190474,
+  "attempts": 1.3891050583657587,
+  "first_fail": 0.16731517509727625,
+  "n_mae": 0.39299610894941633
+ },
+ "ridge + joint mlp @ ok0.8": {
+  "cost_mean": 1.6181261591734906,
+  "cost_p90": 1.9950213371266006,
+  "attempts": 1.6420233463035019,
+  "first_fail": 0.06614785992217899,
+  "n_mae": 0.39299610894941633
+ },
+ "ridge + joint mlp @ combo": {
+  "cost_mean": 1.483061122336697,
+  "cost_p90": 1.9728070175438597,
+  "attempts": 1.4980544747081712,
+  "first_fail": 0.07003891050583658,
+  "n_mae": 0.39299610894941633
+ },
+ "ridge+lgbm + logistic C=1 @ hat-1": {
+  "cost_mean": 1.9818609083045882,
+  "cost_p90": 2.881846153846154,
+  "attempts": 2.0505836575875485,
+  "first_fail": 0.019455252918287938,
+  "n_mae": 0.3852140077821012
+ },
+ "ridge+lgbm + logistic C=1 @ hat": {
+  "cost_mean": 1.3856160010328173,
+  "cost_p90": 2.0476190476190474,
+  "attempts": 1.3813229571984436,
+  "first_fail": 0.17120622568093385,
+  "n_mae": 0.3852140077821012
+ },
+ "ridge+lgbm + logistic C=1 @ ok0.8": {
+  "cost_mean": 1.8438379011171437,
+  "cost_p90": 2.8846153846153846,
+  "attempts": 1.8910505836575875,
+  "first_fail": 0.04669260700389105,
+  "n_mae": 0.3852140077821012
+ },
+ "ridge+lgbm + logistic C=1 @ combo": {
+  "cost_mean": 1.5938741821098192,
+  "cost_p90": 2.0303030303030303,
+  "attempts": 1.6186770428015564,
+  "first_fail": 0.06614785992217899,
+  "n_mae": 0.3852140077821012
+ },
+ "ridge+lgbm + joint logistic @ hat-1": {
+  "cost_mean": 1.9820423092641994,
+  "cost_p90": 2.88,
+  "attempts": 2.0505836575875485,
+  "first_fail": 0.019455252918287938,
+  "n_mae": 0.3852140077821012
+ },
+ "ridge+lgbm + joint logistic @ hat": {
+  "cost_mean": 1.3856160010328173,
+  "cost_p90": 2.0476190476190474,
+  "attempts": 1.3813229571984436,
+  "first_fail": 0.17120622568093385,
+  "n_mae": 0.3852140077821012
+ },
+ "ridge+lgbm + joint logistic @ ok0.8": {
+  "cost_mean": 1.7967688491407603,
+  "cost_p90": 2.8737391304347826,
+  "attempts": 1.8404669260700388,
+  "first_fail": 0.04669260700389105,
+  "n_mae": 0.3852140077821012
+ },
+ "ridge+lgbm + joint logistic @ combo": {
+  "cost_mean": 1.5647520333527125,
+  "cost_p90": 1.9959752321981425,
+  "attempts": 1.5875486381322956,
+  "first_fail": 0.06614785992217899,
+  "n_mae": 0.3852140077821012
+ },
+ "ridge+lgbm + lgbm monotone @ hat-1": {
+  "cost_mean": 1.9683203084167484,
+  "cost_p90": 2.88,
+  "attempts": 2.035019455252918,
+  "first_fail": 0.019455252918287938,
+  "n_mae": 0.3852140077821012
+ },
+ "ridge+lgbm + lgbm monotone @ hat": {
+  "cost_mean": 1.4184953784647238,
+  "cost_p90": 2.0476190476190474,
+  "attempts": 1.45136186770428,
+  "first_fail": 0.17120622568093385,
+  "n_mae": 0.3852140077821012
+ },
+ "ridge+lgbm + lgbm monotone @ ok0.8": {
+  "cost_mean": 1.6238732325825613,
+  "cost_p90": 2.0303030303030303,
+  "attempts": 1.6848249027237354,
+  "first_fail": 0.07003891050583658,
+  "n_mae": 0.3852140077821012
+ },
+ "ridge+lgbm + lgbm monotone @ combo": {
+  "cost_mean": 1.5281607059899467,
+  "cost_p90": 2.034975369458128,
+  "attempts": 1.5797665369649805,
+  "first_fail": 0.09727626459143969,
+  "n_mae": 0.3852140077821012
+ },
+ "ridge+lgbm + joint lgbm @ hat-1": {
+  "cost_mean": 1.9755930314394898,
+  "cost_p90": 2.8846153846153846,
+  "attempts": 2.0428015564202333,
+  "first_fail": 0.019455252918287938,
+  "n_mae": 0.3852140077821012
+ },
+ "ridge+lgbm + joint lgbm @ hat": {
+  "cost_mean": 1.4224058272477722,
+  "cost_p90": 2.0485714285714285,
+  "attempts": 1.4630350194552528,
+  "first_fail": 0.17120622568093385,
+  "n_mae": 0.3852140077821012
+ },
+ "ridge+lgbm + joint lgbm @ ok0.8": {
+  "cost_mean": 1.5546382215350347,
+  "cost_p90": 1.9728070175438597,
+  "attempts": 1.6186770428015564,
+  "first_fail": 0.07003891050583658,
+  "n_mae": 0.3852140077821012
+ },
+ "ridge+lgbm + joint lgbm @ combo": {
+  "cost_mean": 1.4963462213599863,
+  "cost_p90": 2.037037037037037,
+  "attempts": 1.5525291828793775,
+  "first_fail": 0.10116731517509728,
+  "n_mae": 0.3852140077821012
+ },
+ "ridge+lgbm + catboost monotone @ hat-1": {
+  "cost_mean": 1.9755084898850854,
+  "cost_p90": 2.8846153846153846,
+  "attempts": 2.0428015564202333,
+  "first_fail": 0.019455252918287938,
+  "n_mae": 0.3852140077821012
+ },
+ "ridge+lgbm + catboost monotone @ hat": {
+  "cost_mean": 1.3817249504491598,
+  "cost_p90": 2.0476190476190474,
+  "attempts": 1.3813229571984436,
+  "first_fail": 0.17120622568093385,
+  "n_mae": 0.3852140077821012
+ },
+ "ridge+lgbm + catboost monotone @ ok0.8": {
+  "cost_mean": 1.6446306208838304,
+  "cost_p90": 2.0815789473684214,
+  "attempts": 1.6770428015564203,
+  "first_fail": 0.07003891050583658,
+  "n_mae": 0.3852140077821012
+ },
+ "ridge+lgbm + catboost monotone @ combo": {
+  "cost_mean": 1.4984040447784934,
+  "cost_p90": 2.0316532258064517,
+  "attempts": 1.517509727626459,
+  "first_fail": 0.08949416342412451,
+  "n_mae": 0.3852140077821012
+ },
+ "ridge+lgbm + joint mlp @ hat-1": {
+  "cost_mean": 1.9799756187358217,
+  "cost_p90": 2.877,
+  "attempts": 2.046692607003891,
+  "first_fail": 0.019455252918287938,
+  "n_mae": 0.3852140077821012
+ },
+ "ridge+lgbm + joint mlp @ hat": {
+  "cost_mean": 1.4187980157323417,
+  "cost_p90": 2.0463203463203463,
+  "attempts": 1.45136186770428,
+  "first_fail": 0.17120622568093385,
+  "n_mae": 0.3852140077821012
+ },
+ "ridge+lgbm + joint mlp @ ok0.8": {
+  "cost_mean": 1.6739118994502562,
+  "cost_p90": 2.0283374283374282,
+  "attempts": 1.735408560311284,
+  "first_fail": 0.0622568093385214,
+  "n_mae": 0.3852140077821012
+ },
+ "ridge+lgbm + joint mlp @ combo": {
+  "cost_mean": 1.534048111965956,
+  "cost_p90": 2.033147942157953,
+  "attempts": 1.5875486381322956,
+  "first_fail": 0.07392996108949416,
+  "n_mae": 0.3852140077821012
+ },
+ "ridge+catboost + logistic C=1 @ hat-1": {
+  "cost_mean": 1.9927567420257857,
+  "cost_p90": 2.8846153846153846,
+  "attempts": 2.062256809338521,
+  "first_fail": 0.023346303501945526,
+  "n_mae": 0.4046692607003891
+ },
+ "ridge+catboost + logistic C=1 @ hat": {
+  "cost_mean": 1.4057395773125807,
+  "cost_p90": 2.05,
+  "attempts": 1.4007782101167314,
+  "first_fail": 0.17898832684824903,
+  "n_mae": 0.4046692607003891
+ },
+ "ridge+catboost + logistic C=1 @ ok0.8": {
+  "cost_mean": 1.8438379011171437,
+  "cost_p90": 2.8846153846153846,
+  "attempts": 1.8910505836575875,
+  "first_fail": 0.04669260700389105,
+  "n_mae": 0.4046692607003891
+ },
+ "ridge+catboost + logistic C=1 @ combo": {
+  "cost_mean": 1.5944046198570112,
+  "cost_p90": 2.03108504398827,
+  "attempts": 1.6186770428015564,
+  "first_fail": 0.06614785992217899,
+  "n_mae": 0.4046692607003891
+ },
+ "ridge+catboost + joint logistic @ hat-1": {
+  "cost_mean": 1.9927567420257857,
+  "cost_p90": 2.8846153846153846,
+  "attempts": 2.062256809338521,
+  "first_fail": 0.023346303501945526,
+  "n_mae": 0.4046692607003891
+ },
+ "ridge+catboost + joint logistic @ hat": {
+  "cost_mean": 1.4057395773125807,
+  "cost_p90": 2.05,
+  "attempts": 1.4007782101167314,
+  "first_fail": 0.17898832684824903,
+  "n_mae": 0.4046692607003891
+ },
+ "ridge+catboost + joint logistic @ ok0.8": {
+  "cost_mean": 1.8077631349840118,
+  "cost_p90": 2.88,
+  "attempts": 1.8521400778210118,
+  "first_fail": 0.04669260700389105,
+  "n_mae": 0.4046692607003891
+ },
+ "ridge+catboost + joint logistic @ combo": {
+  "cost_mean": 1.5725818479466906,
+  "cost_p90": 1.9728070175438597,
+  "attempts": 1.595330739299611,
+  "first_fail": 0.06614785992217899,
+  "n_mae": 0.4046692607003891
+ },
+ "ridge+catboost + lgbm monotone @ hat-1": {
+  "cost_mean": 1.9832287880523427,
+  "cost_p90": 2.8904761904761904,
+  "attempts": 2.0505836575875485,
+  "first_fail": 0.023346303501945526,
+  "n_mae": 0.4046692607003891
+ },
+ "ridge+catboost + lgbm monotone @ hat": {
+  "cost_mean": 1.4386189547444874,
+  "cost_p90": 2.05,
+  "attempts": 1.4708171206225682,
+  "first_fail": 0.17898832684824903,
+  "n_mae": 0.4046692607003891
+ },
+ "ridge+catboost + lgbm monotone @ ok0.8": {
+  "cost_mean": 1.6238732325825613,
+  "cost_p90": 2.0303030303030303,
+  "attempts": 1.6848249027237354,
+  "first_fail": 0.07003891050583658,
+  "n_mae": 0.4046692607003891
+ },
+ "ridge+catboost + lgbm monotone @ combo": {
+  "cost_mean": 1.5286911437371387,
+  "cost_p90": 2.0362433862433864,
+  "attempts": 1.5797665369649805,
+  "first_fail": 0.09727626459143969,
+  "n_mae": 0.4046692607003891
+ },
+ "ridge+catboost + joint lgbm @ hat-1": {
+  "cost_mean": 1.9944512781360577,
+  "cost_p90": 2.8904761904761904,
+  "attempts": 2.062256809338521,
+  "first_fail": 0.023346303501945526,
+  "n_mae": 0.4046692607003891
+ },
+ "ridge+catboost + joint lgbm @ hat": {
+  "cost_mean": 1.4425173747421292,
+  "cost_p90": 2.05,
+  "attempts": 1.482490272373541,
+  "first_fail": 0.17898832684824903,
+  "n_mae": 0.4046692607003891
+ },
+ "ridge+catboost + joint lgbm @ ok0.8": {
+  "cost_mean": 1.554770640934871,
+  "cost_p90": 2.03108504398827,
+  "attempts": 1.6186770428015564,
+  "first_fail": 0.08171206225680934,
+  "n_mae": 0.4046692607003891
+ },
+ "ridge+catboost + joint lgbm @ combo": {
+  "cost_mean": 1.4972652219269624,
+  "cost_p90": 2.037037037037037,
+  "attempts": 1.5525291828793775,
+  "first_fail": 0.09727626459143969,
+  "n_mae": 0.4046692607003891
+ },
+ "ridge+catboost + catboost monotone @ hat-1": {
+  "cost_mean": 1.9866755747287013,
+  "cost_p90": 2.8904761904761904,
+  "attempts": 2.054474708171206,
+  "first_fail": 0.023346303501945526,
+  "n_mae": 0.4046692607003891
+ },
+ "ridge+catboost + catboost monotone @ hat": {
+  "cost_mean": 1.4018485267289231,
+  "cost_p90": 2.05,
+  "attempts": 1.4007782101167314,
+  "first_fail": 0.17898832684824903,
+  "n_mae": 0.4046692607003891
+ },
+ "ridge+catboost + catboost monotone @ ok0.8": {
+  "cost_mean": 1.6446306208838304,
+  "cost_p90": 2.0815789473684214,
+  "attempts": 1.6770428015564203,
+  "first_fail": 0.07003891050583658,
+  "n_mae": 0.4046692607003891
+ },
+ "ridge+catboost + catboost monotone @ combo": {
+  "cost_mean": 1.4986632314032668,
+  "cost_p90": 2.033147942157953,
+  "attempts": 1.517509727626459,
+  "first_fail": 0.08560311284046693,
+  "n_mae": 0.4046692607003891
+ },
+ "ridge+catboost + joint mlp @ hat-1": {
+  "cost_mean": 1.978686725786712,
+  "cost_p90": 2.881846153846154,
+  "attempts": 2.046692607003891,
+  "first_fail": 0.023346303501945526,
+  "n_mae": 0.4046692607003891
+ },
+ "ridge+catboost + joint mlp @ hat": {
+  "cost_mean": 1.4389215920121052,
+  "cost_p90": 2.0485714285714285,
+  "attempts": 1.4708171206225682,
+  "first_fail": 0.17898832684824903,
+  "n_mae": 0.4046692607003891
+ },
+ "ridge+catboost + joint mlp @ ok0.8": {
+  "cost_mean": 1.6698313543855412,
+  "cost_p90": 2.0283374283374282,
+  "attempts": 1.7315175097276265,
+  "first_fail": 0.0622568093385214,
+  "n_mae": 0.4046692607003891
+ },
+ "ridge+catboost + joint mlp @ combo": {
+  "cost_mean": 1.5347262703606819,
+  "cost_p90": 2.03108504398827,
+  "attempts": 1.5875486381322956,
+  "first_fail": 0.07392996108949416,
+  "n_mae": 0.4046692607003891
+ },
+ "ridge+extratrees + logistic C=1 @ hat-1": {
+  "cost_mean": 1.9998115308079172,
+  "cost_p90": 2.8846153846153846,
+  "attempts": 2.0700389105058368,
+  "first_fail": 0.023346303501945526,
+  "n_mae": 0.38132295719844356
+ },
+ "ridge+extratrees + logistic C=1 @ hat": {
+  "cost_mean": 1.3851373034239365,
+  "cost_p90": 2.0463203463203463,
+  "attempts": 1.3813229571984436,
+  "first_fail": 0.16342412451361868,
+  "n_mae": 0.38132295719844356
+ },
+ "ridge+extratrees + logistic C=1 @ ok0.8": {
+  "cost_mean": 1.8438379011171437,
+  "cost_p90": 2.8846153846153846,
+  "attempts": 1.8910505836575875,
+  "first_fail": 0.04669260700389105,
+  "n_mae": 0.38132295719844356
+ },
+ "ridge+extratrees + logistic C=1 @ combo": {
+  "cost_mean": 1.5985432380026734,
+  "cost_p90": 2.0303030303030303,
+  "attempts": 1.622568093385214,
+  "first_fail": 0.07003891050583658,
+  "n_mae": 0.38132295719844356
+ },
+ "ridge+extratrees + joint logistic @ hat-1": {
+  "cost_mean": 1.9994774507073003,
+  "cost_p90": 2.8846153846153846,
+  "attempts": 2.0700389105058368,
+  "first_fail": 0.023346303501945526,
+  "n_mae": 0.38132295719844356
+ },
+ "ridge+extratrees + joint logistic @ hat": {
+  "cost_mean": 1.3851373034239365,
+  "cost_p90": 2.0463203463203463,
+  "attempts": 1.3813229571984436,
+  "first_fail": 0.16342412451361868,
+  "n_mae": 0.38132295719844356
+ },
+ "ridge+extratrees + joint logistic @ ok0.8": {
+  "cost_mean": 1.807844765415837,
+  "cost_p90": 2.881846153846154,
+  "attempts": 1.8521400778210118,
+  "first_fail": 0.04669260700389105,
+  "n_mae": 0.38132295719844356
+ },
+ "ridge+extratrees + joint logistic @ combo": {
+  "cost_mean": 1.5873782116808606,
+  "cost_p90": 1.9728070175438597,
+  "attempts": 1.6108949416342413,
+  "first_fail": 0.06614785992217899,
+  "n_mae": 0.38132295719844356
+ },
+ "ridge+extratrees + lgbm monotone @ hat-1": {
+  "cost_mean": 1.9984680321571244,
+  "cost_p90": 2.8904761904761904,
+  "attempts": 2.066147859922179,
+  "first_fail": 0.023346303501945526,
+  "n_mae": 0.38132295719844356
+ },
+ "ridge+extratrees + lgbm monotone @ hat": {
+  "cost_mean": 1.4180166808558432,
+  "cost_p90": 2.0463203463203463,
+  "attempts": 1.45136186770428,
+  "first_fail": 0.16342412451361868,
+  "n_mae": 0.38132295719844356
+ },
+ "ridge+extratrees + lgbm monotone @ ok0.8": {
+  "cost_mean": 1.6238732325825613,
+  "cost_p90": 2.0303030303030303,
+  "attempts": 1.6848249027237354,
+  "first_fail": 0.07003891050583658,
+  "n_mae": 0.38132295719844356
+ },
+ "ridge+extratrees + lgbm monotone @ combo": {
+  "cost_mean": 1.5246453065601504,
+  "cost_p90": 2.034975369458128,
+  "attempts": 1.575875486381323,
+  "first_fail": 0.0933852140077821,
+  "n_mae": 0.38132295719844356
+ },
+ "ridge+extratrees + joint lgbm @ hat-1": {
+  "cost_mean": 1.9937836699409632,
+  "cost_p90": 2.8846153846153846,
+  "attempts": 2.062256809338521,
+  "first_fail": 0.023346303501945526,
+  "n_mae": 0.38132295719844356
+ },
+ "ridge+extratrees + joint lgbm @ hat": {
+  "cost_mean": 1.3771027471889912,
+  "cost_p90": 2.0463203463203463,
+  "attempts": 1.3813229571984436,
+  "first_fail": 0.16342412451361868,
+  "n_mae": 0.38132295719844356
+ },
+ "ridge+extratrees + joint lgbm @ ok0.8": {
+  "cost_mean": 1.5113684411429151,
+  "cost_p90": 2.0303030303030303,
+  "attempts": 1.5369649805447472,
+  "first_fail": 0.08560311284046693,
+  "n_mae": 0.38132295719844356
+ },
+ "ridge+extratrees + joint lgbm @ combo": {
+  "cost_mean": 1.4436324390424686,
+  "cost_p90": 2.0303030303030303,
+  "attempts": 1.4630350194552528,
+  "first_fail": 0.08949416342412451,
+  "n_mae": 0.38132295719844356
+ },
+ "ridge+extratrees + catboost monotone @ hat-1": {
+  "cost_mean": 2.001914818833483,
+  "cost_p90": 2.8904761904761904,
+  "attempts": 2.0700389105058368,
+  "first_fail": 0.023346303501945526,
+  "n_mae": 0.38132295719844356
+ },
+ "ridge+extratrees + catboost monotone @ hat": {
+  "cost_mean": 1.381246252840279,
+  "cost_p90": 2.0463203463203463,
+  "attempts": 1.3813229571984436,
+  "first_fail": 0.16342412451361868,
+  "n_mae": 0.38132295719844356
+ },
+ "ridge+extratrees + catboost monotone @ ok0.8": {
+  "cost_mean": 1.6446306208838304,
+  "cost_p90": 2.0815789473684214,
+  "attempts": 1.6770428015564203,
+  "first_fail": 0.07003891050583658,
+  "n_mae": 0.38132295719844356
+ },
+ "ridge+extratrees + catboost monotone @ combo": {
+  "cost_mean": 1.4946173942262786,
+  "cost_p90": 2.0303030303030303,
+  "attempts": 1.5136186770428015,
+  "first_fail": 0.08171206225680934,
+  "n_mae": 0.38132295719844356
+ },
+ "ridge+extratrees + joint mlp @ hat-1": {
+  "cost_mean": 1.9933846388738246,
+  "cost_p90": 2.8846153846153846,
+  "attempts": 2.062256809338521,
+  "first_fail": 0.023346303501945526,
+  "n_mae": 0.38132295719844356
+ },
+ "ridge+extratrees + joint mlp @ hat": {
+  "cost_mean": 1.418319318123461,
+  "cost_p90": 2.0454545454545454,
+  "attempts": 1.45136186770428,
+  "first_fail": 0.16342412451361868,
+  "n_mae": 0.38132295719844356
+ },
+ "ridge+extratrees + joint mlp @ ok0.8": {
+  "cost_mean": 1.6482552552841354,
+  "cost_p90": 1.9950213371266006,
+  "attempts": 1.7081712062256809,
+  "first_fail": 0.0622568093385214,
+  "n_mae": 0.38132295719844356
+ },
+ "ridge+extratrees + joint mlp @ combo": {
+  "cost_mean": 1.5094071402281537,
+  "cost_p90": 1.9728070175438597,
+  "attempts": 1.5603112840466926,
+  "first_fail": 0.07003891050583658,
+  "n_mae": 0.38132295719844356
+ },
+ "svr + logistic C=1 @ hat-1": {
+  "cost_mean": 2.012552578270141,
+  "cost_p90": 2.8846153846153846,
+  "attempts": 2.085603112840467,
+  "first_fail": 0.023346303501945526,
+  "n_mae": 0.490272373540856
+ },
+ "svr + logistic C=1 @ hat": {
+  "cost_mean": 1.4919672751902042,
+  "cost_p90": 2.0724867724867724,
+  "attempts": 1.490272373540856,
+  "first_fail": 0.19066147859922178,
+  "n_mae": 0.490272373540856
+ },
+ "svr + logistic C=1 @ ok0.8": {
+  "cost_mean": 1.8438379011171437,
+  "cost_p90": 2.8846153846153846,
+  "attempts": 1.8910505836575875,
+  "first_fail": 0.04669260700389105,
+  "n_mae": 0.490272373540856
+ },
+ "svr + logistic C=1 @ combo": {
+  "cost_mean": 1.6341738171562012,
+  "cost_p90": 2.0376068376068375,
+  "attempts": 1.66147859922179,
+  "first_fail": 0.058365758754863814,
+  "n_mae": 0.490272373540856
+ },
+ "svr + joint logistic @ hat-1": {
+  "cost_mean": 1.9996917779579788,
+  "cost_p90": 2.881846153846154,
+  "attempts": 2.0739299610894943,
+  "first_fail": 0.023346303501945526,
+  "n_mae": 0.490272373540856
+ },
+ "svr + joint logistic @ hat": {
+  "cost_mean": 1.487932111621967,
+  "cost_p90": 2.0660714285714286,
+  "attempts": 1.4863813229571985,
+  "first_fail": 0.19066147859922178,
+  "n_mae": 0.490272373540856
+ },
+ "svr + joint logistic @ ok0.8": {
+  "cost_mean": 1.813535969278759,
+  "cost_p90": 2.88,
+  "attempts": 1.8560311284046693,
+  "first_fail": 0.054474708171206226,
+  "n_mae": 0.490272373540856
+ },
+ "svr + joint logistic @ combo": {
+  "cost_mean": 1.6123240513318113,
+  "cost_p90": 2.037037037037037,
+  "attempts": 1.6381322957198443,
+  "first_fail": 0.0622568093385214,
+  "n_mae": 0.490272373540856
+ },
+ "svr + lgbm monotone @ hat-1": {
+  "cost_mean": 2.0095846921750793,
+  "cost_p90": 2.8904761904761904,
+  "attempts": 2.0817120622568095,
+  "first_fail": 0.023346303501945526,
+  "n_mae": 0.490272373540856
+ },
+ "svr + lgbm monotone @ hat": {
+  "cost_mean": 1.5171416624076492,
+  "cost_p90": 2.0625,
+  "attempts": 1.5525291828793775,
+  "first_fail": 0.19066147859922178,
+  "n_mae": 0.490272373540856
+ },
+ "svr + lgbm monotone @ ok0.8": {
+  "cost_mean": 1.6238732325825613,
+  "cost_p90": 2.0303030303030303,
+  "attempts": 1.6848249027237354,
+  "first_fail": 0.07003891050583658,
+  "n_mae": 0.490272373540856
+ },
+ "svr + lgbm monotone @ combo": {
+  "cost_mean": 1.553750984853017,
+  "cost_p90": 2.037037037037037,
+  "attempts": 1.6070038910505837,
+  "first_fail": 0.0933852140077821,
+  "n_mae": 0.490272373540856
+ },
+ "svr + joint lgbm @ hat-1": {
+  "cost_mean": 2.006626988265189,
+  "cost_p90": 2.8846153846153846,
+  "attempts": 2.0817120622568095,
+  "first_fail": 0.023346303501945526,
+  "n_mae": 0.490272373540856
+ },
+ "svr + joint lgbm @ hat": {
+  "cost_mean": 1.4868836729169979,
+  "cost_p90": 2.0625,
+  "attempts": 1.4941634241245136,
+  "first_fail": 0.19066147859922178,
+  "n_mae": 0.490272373540856
+ },
+ "svr + joint lgbm @ ok0.8": {
+  "cost_mean": 1.5385035770311681,
+  "cost_p90": 2.037037037037037,
+  "attempts": 1.5642023346303502,
+  "first_fail": 0.08949416342412451,
+  "n_mae": 0.490272373540856
+ },
+ "svr + joint lgbm @ combo": {
+  "cost_mean": 1.4435502969053888,
+  "cost_p90": 2.033147942157953,
+  "attempts": 1.4630350194552528,
+  "first_fail": 0.08949416342412451,
+  "n_mae": 0.490272373540856
+ },
+ "svr + catboost monotone @ hat-1": {
+  "cost_mean": 2.028158036453164,
+  "cost_p90": 2.892857142857143,
+  "attempts": 2.1011673151750974,
+  "first_fail": 0.023346303501945526,
+  "n_mae": 0.490272373540856
+ },
+ "svr + catboost monotone @ hat": {
+  "cost_mean": 1.480371234392085,
+  "cost_p90": 2.0625,
+  "attempts": 1.482490272373541,
+  "first_fail": 0.19066147859922178,
+  "n_mae": 0.490272373540856
+ },
+ "svr + catboost monotone @ ok0.8": {
+  "cost_mean": 1.6446306208838304,
+  "cost_p90": 2.0815789473684214,
+  "attempts": 1.6770428015564203,
+  "first_fail": 0.07003891050583658,
+  "n_mae": 0.490272373540856
+ },
+ "svr + catboost monotone @ combo": {
+  "cost_mean": 1.5126091608318155,
+  "cost_p90": 2.03108504398827,
+  "attempts": 1.5330739299610896,
+  "first_fail": 0.08171206225680934,
+  "n_mae": 0.490272373540856
+ },
+ "svr + joint mlp @ hat-1": {
+  "cost_mean": 2.009403887284338,
+  "cost_p90": 2.8863247863247863,
+  "attempts": 2.0817120622568095,
+  "first_fail": 0.023346303501945526,
+  "n_mae": 0.490272373540856
+ },
+ "svr + joint mlp @ hat": {
+  "cost_mean": 1.514087121045459,
+  "cost_p90": 2.0588235294117645,
+  "attempts": 1.54863813229572,
+  "first_fail": 0.19066147859922178,
+  "n_mae": 0.490272373540856
+ },
+ "svr + joint mlp @ ok0.8": {
+  "cost_mean": 1.6363524076283842,
+  "cost_p90": 1.9963317384370018,
+  "attempts": 1.6964980544747081,
+  "first_fail": 0.058365758754863814,
+  "n_mae": 0.490272373540856
+ },
+ "svr + joint mlp @ combo": {
+  "cost_mean": 1.5410823062532022,
+  "cost_p90": 1.9950980392156865,
+  "attempts": 1.595330739299611,
+  "first_fail": 0.0622568093385214,
+  "n_mae": 0.490272373540856
+ },
+ "catboost + logistic C=1 @ hat-1": {
+  "cost_mean": 1.9910219289216184,
+  "cost_p90": 2.8846153846153846,
+  "attempts": 2.062256809338521,
+  "first_fail": 0.027237354085603113,
+  "n_mae": 0.45136186770428016
+ },
+ "catboost + logistic C=1 @ hat": {
+  "cost_mean": 1.450945034698275,
+  "cost_p90": 2.0602941176470586,
+  "attempts": 1.4474708171206225,
+  "first_fail": 0.19066147859922178,
+  "n_mae": 0.45136186770428016
+ },
+ "catboost + logistic C=1 @ ok0.8": {
+  "cost_mean": 1.8438379011171437,
+  "cost_p90": 2.8846153846153846,
+  "attempts": 1.8910505836575875,
+  "first_fail": 0.04669260700389105,
+  "n_mae": 0.45136186770428016
+ },
+ "catboost + logistic C=1 @ combo": {
+  "cost_mean": 1.6123370889968507,
+  "cost_p90": 2.034975369458128,
+  "attempts": 1.6381322957198443,
+  "first_fail": 0.06614785992217899,
+  "n_mae": 0.45136186770428016
+ },
+ "catboost + joint logistic @ hat-1": {
+  "cost_mean": 1.9910219289216184,
+  "cost_p90": 2.8846153846153846,
+  "attempts": 2.062256809338521,
+  "first_fail": 0.027237354085603113,
+  "n_mae": 0.45136186770428016
+ },
+ "catboost + joint logistic @ hat": {
+  "cost_mean": 1.4472701535914874,
+  "cost_p90": 2.056862745098039,
+  "attempts": 1.443579766536965,
+  "first_fail": 0.19066147859922178,
+  "n_mae": 0.45136186770428016
+ },
+ "catboost + joint logistic @ ok0.8": {
+  "cost_mean": 1.8017580852878399,
+  "cost_p90": 2.881846153846154,
+  "attempts": 1.8443579766536966,
+  "first_fail": 0.05058365758754864,
+  "n_mae": 0.45136186770428016
+ },
+ "catboost + joint logistic @ combo": {
+  "cost_mean": 1.6017386521218058,
+  "cost_p90": 2.033147942157953,
+  "attempts": 1.6264591439688716,
+  "first_fail": 0.07003891050583658,
+  "n_mae": 0.45136186770428016
+ },
+ "catboost + lgbm monotone @ hat-1": {
+  "cost_mean": 1.9834232975206294,
+  "cost_p90": 2.8846153846153846,
+  "attempts": 2.054474708171206,
+  "first_fail": 0.027237354085603113,
+  "n_mae": 0.45136186770428016
+ },
+ "catboost + lgbm monotone @ hat": {
+  "cost_mean": 1.4841846945916315,
+  "cost_p90": 2.056862745098039,
+  "attempts": 1.517509727626459,
+  "first_fail": 0.19066147859922178,
+  "n_mae": 0.45136186770428016
+ },
+ "catboost + lgbm monotone @ ok0.8": {
+  "cost_mean": 1.6238732325825613,
+  "cost_p90": 2.0303030303030303,
+  "attempts": 1.6848249027237354,
+  "first_fail": 0.07003891050583658,
+  "n_mae": 0.45136186770428016
+ },
+ "catboost + lgbm monotone @ combo": {
+  "cost_mean": 1.5531043708206353,
+  "cost_p90": 2.0384615384615383,
+  "attempts": 1.6031128404669261,
+  "first_fail": 0.11673151750972763,
+  "n_mae": 0.45136186770428016
+ },
+ "catboost + joint lgbm @ hat-1": {
+  "cost_mean": 1.996116904269715,
+  "cost_p90": 2.888888888888889,
+  "attempts": 2.066147859922179,
+  "first_fail": 0.027237354085603113,
+  "n_mae": 0.45136186770428016
+ },
+ "catboost + joint lgbm @ hat": {
+  "cost_mean": 1.4806480075432713,
+  "cost_p90": 2.0555555555555554,
+  "attempts": 1.5214007782101167,
+  "first_fail": 0.19066147859922178,
+  "n_mae": 0.45136186770428016
+ },
+ "catboost + joint lgbm @ ok0.8": {
+  "cost_mean": 1.5838926780368119,
+  "cost_p90": 2.0376068376068375,
+  "attempts": 1.6459143968871595,
+  "first_fail": 0.0933852140077821,
+  "n_mae": 0.45136186770428016
+ },
+ "catboost + joint lgbm @ combo": {
+  "cost_mean": 1.561362493046485,
+  "cost_p90": 2.0384615384615383,
+  "attempts": 1.6186770428015564,
+  "first_fail": 0.12840466926070038,
+  "n_mae": 0.45136186770428016
+ },
+ "catboost + catboost monotone @ hat-1": {
+  "cost_mean": 1.986889604517642,
+  "cost_p90": 2.8846153846153846,
+  "attempts": 2.0583657587548636,
+  "first_fail": 0.027237354085603113,
+  "n_mae": 0.45136186770428016
+ },
+ "catboost + catboost monotone @ hat": {
+  "cost_mean": 1.4433791030078298,
+  "cost_p90": 2.056862745098039,
+  "attempts": 1.443579766536965,
+  "first_fail": 0.19066147859922178,
+  "n_mae": 0.45136186770428016
+ },
+ "catboost + catboost monotone @ ok0.8": {
+  "cost_mean": 1.6446306208838304,
+  "cost_p90": 2.0815789473684214,
+  "attempts": 1.6770428015564203,
+  "first_fail": 0.07003891050583658,
+  "n_mae": 0.45136186770428016
+ },
+ "catboost + catboost monotone @ combo": {
+  "cost_mean": 1.5270695840805069,
+  "cost_p90": 2.0384615384615383,
+  "attempts": 1.5447470817120623,
+  "first_fail": 0.10894941634241245,
+  "n_mae": 0.45136186770428016
+ },
+ "catboost + joint mlp @ hat-1": {
+  "cost_mean": 1.9843351924025403,
+  "cost_p90": 2.8846153846153846,
+  "attempts": 2.054474708171206,
+  "first_fail": 0.027237354085603113,
+  "n_mae": 0.45136186770428016
+ },
+ "catboost + joint mlp @ hat": {
+  "cost_mean": 1.4844909346838637,
+  "cost_p90": 2.056862745098039,
+  "attempts": 1.517509727626459,
+  "first_fail": 0.19066147859922178,
+  "n_mae": 0.45136186770428016
+ },
+ "catboost + joint mlp @ ok0.8": {
+  "cost_mean": 1.649473272333754,
+  "cost_p90": 1.9950213371266006,
+  "attempts": 1.7120622568093384,
+  "first_fail": 0.058365758754863814,
+  "n_mae": 0.45136186770428016
+ },
+ "catboost + joint mlp @ combo": {
+  "cost_mean": 1.5427649967700803,
+  "cost_p90": 2.033147942157953,
+  "attempts": 1.595330739299611,
+  "first_fail": 0.08171206225680934,
+  "n_mae": 0.45136186770428016
+ }
+}
