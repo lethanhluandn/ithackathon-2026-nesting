@@ -6,6 +6,18 @@ App chạy hai phương pháp song song và nộp lời giải nhiều bộ hơn
 
 ## Cách chạy
 
+### Chạy nhanh (đã cài xong)
+
+Trong thư mục `hkt-2026`:
+
+```bash
+python -m uvicorn backend.app:app --host 127.0.0.1 --port 8765
+```
+
+Rồi mở **http://127.0.0.1:8765**. Địa chỉ này phục vụ cả backend lẫn giao diện, không cần chạy frontend riêng. Nếu vừa sửa mã trong `app/`, build lại giao diện trước (Bước 4). Tắt bằng `Ctrl+C` hoặc `end.bat`. Gặp lỗi thì xem Bước 5.
+
+### Cài đặt lần đầu
+
 Mỗi bước dưới đây là lệnh để copy và paste vào terminal (PowerShell, Command Prompt hay bash đều được). Chạy lần lượt từng khối theo thứ tự. Không cần train model: model đã train sẵn `ml/n_model.json` và `ml/ok_model.json` có trong repo.
 
 ### Bước 0. Cài công cụ (một lần)
@@ -110,6 +122,8 @@ python -m uvicorn backend.app:app --host 127.0.0.1 --port 8765
 ```
 
 Khi thấy dòng `Uvicorn running on http://127.0.0.1:8765` là backend đã chạy thành công. Lệnh này chạy liên tục (không phải bị treo): để nguyên terminal này, rồi mở **http://127.0.0.1:8765** trên trình duyệt.
+
+Nếu báo lỗi `No module named uvicorn` thì `python` đang trỏ vào `.venv` của phương pháp B (hay gặp ở terminal VS Code, khi đầu dòng lệnh có `(.venv)`). Gõ `deactivate` rồi chạy lại. Trên Windows cũng có thể gọi thẳng bản Python đã cài thư viện ở Bước 3, ví dụ `py -3.14 -m uvicorn backend.app:app --host 127.0.0.1 --port 8765` (đổi `3.14` theo bản của bạn, `py -0p` liệt kê các bản đang có).
 
 Nếu báo lỗi `[Errno 10048] ... only one usage of each socket address` thì backend đã đang chạy sẵn: cứ mở http://127.0.0.1:8765, hoặc tắt backend cũ (Bước 6) rồi chạy lại.
 
