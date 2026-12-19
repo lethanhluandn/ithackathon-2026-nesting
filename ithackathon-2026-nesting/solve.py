@@ -4,10 +4,23 @@ from __future__ import annotations
 
 import argparse
 import os
+import time
 from pathlib import Path
 
 from nesting.io_utils import load_instance, save_solution
 from nesting.search import solve_instance
+
+
+def replace_retry(src, dst, tries: int = 100) -> None:
+    """os.replace, thử lại khi tệp đích đang được tiến trình khác đọc (Windows báo PermissionError)."""
+    for i in range(tries):
+        try:
+            os.replace(src, dst)
+            return
+        except PermissionError:
+            if i == tries - 1:
+                raise
+            time.sleep(0.02)
 
 
 def main() -> None:
@@ -59,7 +72,7 @@ def main() -> None:
             instance=instance,
             demo_piece_ids=not args.raw_ids,
         )
-        os.replace(tmp_path, out_path)
+        replace_retry(tmp_path, out_path)
 
     result = solve_instance(
         instance=instance,
@@ -83,7 +96,7 @@ def main() -> None:
             instance=instance,
             demo_piece_ids=not args.raw_ids,
         )
-        os.replace(tmp_path, out_path)
+        replace_retry(tmp_path, out_path)
     print(
         f"n={result['n']}/{result['UB']} | util={result['utilization']*100:.2f}% | "
         f"WA={result['WA']:.2f} mm2 | valid={result['valid']} | time={result['runtime']:.2f}s"

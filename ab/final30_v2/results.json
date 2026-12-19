@@ -18792,472 +18792,6 @@
    ]
   ]
  },
- "000303": {
-  "n_A": 17,
-  "n_B": 14,
-  "chosen": "A",
-  "time": 54.8,
-  "t_A": 10.9,
-  "t_B": 3.4,
-  "t_win": 10.9,
-  "reason": "c\u1ea3 hai \u0111\u00e3 xong",
-  "wall": 54.8,
-  "events": [
-   [
-    3.62,
-    "B",
-    14
-   ],
-   [
-    8.35,
-    "A",
-    16
-   ],
-   [
-    11.09,
-    "A",
-    17
-   ]
-  ],
-  "log": [
-   [
-    2.89,
-    "[A] [  0.0s] device: cuda (NVIDIA GeForce RTX 4060 Laptop GPU)"
-   ],
-   [
-    2.9,
-    "[A] [  0.0s] success model: start at n=17, then step by probability"
-   ],
-   [
-    2.9,
-    "[A] [  0.0s] ML predicted n=17 (r=0.818); probe n=5, then aim for 17"
-   ],
-   [
-    3.38,
-    "[B] [Stage 0 block_tiling] floor k=14/21 (3.10s)"
-   ],
-   [
-    3.87,
-    "[B] Traceback (most recent call last):"
-   ],
-   [
-    3.87,
-    "[B]   File \"C:\\Users\\kelly\\OneDrive\\Desktop\\hkt-2026\\ithackathon-2026-nesting\\solve.py\", line 94, in <module>"
-   ],
-   [
-    3.87,
-    "[B]     main()"
-   ],
-   [
-    3.87,
-    "[B]     ~~~~^^"
-   ],
-   [
-    3.87,
-    "[B]   File \"C:\\Users\\kelly\\OneDrive\\Desktop\\hkt-2026\\ithackathon-2026-nesting\\solve.py\", line 64, in main"
-   ],
-   [
-    3.87,
-    "[B]     result = solve_instance("
-   ],
-   [
-    3.87,
-    "[B]         instance=instance,"
-   ],
-   [
-    3.87,
-    "[B]     ...<9 lines>..."
-   ],
-   [
-    3.87,
-    "[B]         on_improve=_on_improve,"
-   ],
-   [
-    3.87,
-    "[B]     )"
-   ],
-   [
-    3.87,
-    "[B]   File \"C:\\Users\\kelly\\OneDrive\\Desktop\\hkt-2026\\ithackathon-2026-nesting\\nesting\\search.py\", line 988, in solve_instance"
-   ],
-   [
-    3.87,
-    "[B]     _, best_placements, attempts_log, best_time = _solve_with_cpp("
-   ],
-   [
-    3.87,
-    "[B]                                                   ~~~~~~~~~~~~~~~^"
-   ],
-   [
-    3.87,
-    "[B]         instance=instance,"
-   ],
-   [
-    3.87,
-    "[B]         ^^^^^^^^^^^^^^^^^^"
-   ],
-   [
-    3.87,
-    "[B]     ...<12 lines>..."
-   ],
-   [
-    3.87,
-    "[B]         on_improve=on_improve,"
-   ],
-   [
-    3.87,
-    "[B]         ^^^^^^^^^^^^^^^^^^^^^^"
-   ],
-   [
-    3.87,
-    "[B]     )"
-   ],
-   [
-    3.87,
-    "[B]     ^"
-   ],
-   [
-    3.87,
-    "[B]   File \"C:\\Users\\kelly\\OneDrive\\Desktop\\hkt-2026\\ithackathon-2026-nesting\\nesting\\search.py\", line 550, in _solve_with_cpp"
-   ],
-   [
-    3.87,
-    "[B]     _record_best(best_k, best_placements)"
-   ],
-   [
-    3.87,
-    "[B]     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^"
-   ],
-   [
-    3.87,
-    "[B]   File \"C:\\Users\\kelly\\OneDrive\\Desktop\\hkt-2026\\ithackathon-2026-nesting\\nesting\\search.py\", line 490, in _record_best"
-   ],
-   [
-    3.87,
-    "[B]     on_improve(k_val, pls)"
-   ],
-   [
-    3.87,
-    "[B]     ~~~~~~~~~~^^^^^^^^^^^^"
-   ],
-   [
-    3.87,
-    "[B]   File \"C:\\Users\\kelly\\OneDrive\\Desktop\\hkt-2026\\ithackathon-2026-nesting\\solve.py\", line 62, in _on_improve"
-   ],
-   [
-    3.87,
-    "[B]     os.replace(tmp_path, out_path)"
-   ],
-   [
-    3.87,
-    "[B]     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^"
-   ],
-   [
-    3.87,
-    "[B] PermissionError: [WinError 5] Access is denied: 'C:\\\\Users\\\\kelly\\\\AppData\\\\Local\\\\Temp\\\\hybrid_u9plf3wl\\\\B.json.tmp' -> 'C:\\\\Users\\\\kelly\\\\AppData\\\\Local\\\\Temp\\\\hybrid_u9plf3wl\\\\B.json'"
-   ],
-   [
-    5.14,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 3.4"
-   ],
-   [
-    5.14,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, ch\u01b0a c\u00f3 l\u1eddi gi\u1ea3i"
-   ],
-   [
-    7.94,
-    "[A] [  5.1s] block tiling: 16 sets, 16 after check (5.0s)"
-   ],
-   [
-    7.96,
-    "[A] [  5.1s] try n=17 (static (24 angles))"
-   ],
-   [
-    10.29,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 3.4"
-   ],
-   [
-    10.29,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 8.0"
-   ],
-   [
-    10.83,
-    "[A] [  8.0s] n=17: OK, after check 17 (8.0s)"
-   ],
-   [
-    10.86,
-    "[A] [  8.0s] try n=18 (static (24 angles))"
-   ],
-   [
-    12.72,
-    "[A] [  9.8s] n=18: failed (9.8s)"
-   ],
-   [
-    12.72,
-    "[A] [  9.8s] try n=18 (area+contact)"
-   ],
-   [
-    14.3,
-    "[A] [ 11.4s] n=18: failed (11.4s)"
-   ],
-   [
-    14.31,
-    "[A] [ 11.4s] try n=18 (random)"
-   ],
-   [
-    15.41,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 3.4"
-   ],
-   [
-    15.41,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 10.9"
-   ],
-   [
-    15.7,
-    "[A] [ 12.8s] n=18: failed (12.8s)"
-   ],
-   [
-    15.7,
-    "[A] [ 12.8s] try n=18 (random)"
-   ],
-   [
-    17.49,
-    "[A] [ 14.6s] n=18: failed (14.6s)"
-   ],
-   [
-    17.49,
-    "[A] [ 14.6s] try n=18 (random)"
-   ],
-   [
-    19.24,
-    "[A] [ 16.4s] n=18: failed (16.4s)"
-   ],
-   [
-    19.25,
-    "[A] [ 16.4s] try n=18 (random)"
-   ],
-   [
-    20.62,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 3.4"
-   ],
-   [
-    20.62,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 10.9"
-   ],
-   [
-    20.99,
-    "[A] [ 18.1s] n=18: failed (18.1s)"
-   ],
-   [
-    20.99,
-    "[A] [ 18.1s] try n=18 (random)"
-   ],
-   [
-    22.62,
-    "[A] [ 19.7s] n=18: failed (19.7s)"
-   ],
-   [
-    22.62,
-    "[A] [ 19.7s] try n=18 (random)"
-   ],
-   [
-    24.09,
-    "[A] [ 21.2s] n=18: failed (21.2s)"
-   ],
-   [
-    24.09,
-    "[A] [ 21.2s] try n=18 (random)"
-   ],
-   [
-    25.82,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 3.4"
-   ],
-   [
-    25.82,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 10.9"
-   ],
-   [
-    26.2,
-    "[A] [ 23.3s] n=18: failed (23.3s)"
-   ],
-   [
-    26.2,
-    "[A] [ 23.3s] try n=18 (random)"
-   ],
-   [
-    28.01,
-    "[A] [ 25.1s] n=18: failed (25.1s)"
-   ],
-   [
-    28.01,
-    "[A] [ 25.1s] try n=18 (random)"
-   ],
-   [
-    29.49,
-    "[A] [ 26.6s] n=18: failed (26.6s)"
-   ],
-   [
-    29.49,
-    "[A] [ 26.6s] try n=18 (random)"
-   ],
-   [
-    31.03,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 3.4"
-   ],
-   [
-    31.03,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 10.9"
-   ],
-   [
-    31.17,
-    "[A] [ 28.3s] n=18: failed (28.3s)"
-   ],
-   [
-    31.17,
-    "[A] [ 28.3s] try n=18 (random)"
-   ],
-   [
-    32.82,
-    "[A] [ 29.9s] n=18: failed (29.9s)"
-   ],
-   [
-    32.82,
-    "[A] [ 29.9s] try n=18 (random)"
-   ],
-   [
-    34.58,
-    "[A] [ 31.7s] n=18: failed (31.7s)"
-   ],
-   [
-    34.58,
-    "[A] [ 31.7s] try n=18 (random)"
-   ],
-   [
-    36.23,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 3.4"
-   ],
-   [
-    36.23,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 10.9"
-   ],
-   [
-    36.38,
-    "[A] [ 33.5s] n=18: failed (33.5s)"
-   ],
-   [
-    36.39,
-    "[A] [ 33.5s] try n=18 (random)"
-   ],
-   [
-    37.97,
-    "[A] [ 35.1s] n=18: failed (35.1s)"
-   ],
-   [
-    37.97,
-    "[A] [ 35.1s] try n=18 (random)"
-   ],
-   [
-    39.67,
-    "[A] [ 36.8s] n=18: failed (36.8s)"
-   ],
-   [
-    39.67,
-    "[A] [ 36.8s] try n=18 (random)"
-   ],
-   [
-    41.44,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 3.4"
-   ],
-   [
-    41.44,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 10.9"
-   ],
-   [
-    41.8,
-    "[A] [ 38.9s] n=18: failed (38.9s)"
-   ],
-   [
-    41.8,
-    "[A] [ 38.9s] try n=18 (random)"
-   ],
-   [
-    43.35,
-    "[A] [ 40.5s] n=18: failed (40.5s)"
-   ],
-   [
-    43.35,
-    "[A] [ 40.5s] try n=18 (random)"
-   ],
-   [
-    45.01,
-    "[A] [ 42.1s] n=18: failed (42.1s)"
-   ],
-   [
-    45.01,
-    "[A] [ 42.1s] try n=18 (random)"
-   ],
-   [
-    46.59,
-    "[A] [ 43.7s] n=18: failed (43.7s)"
-   ],
-   [
-    46.59,
-    "[A] [ 43.7s] try n=18 (random)"
-   ],
-   [
-    46.65,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 3.4"
-   ],
-   [
-    46.65,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 10.9"
-   ],
-   [
-    48.16,
-    "[A] [ 45.3s] n=18: failed (45.3s)"
-   ],
-   [
-    48.16,
-    "[A] [ 45.3s] try n=18 (random)"
-   ],
-   [
-    50.17,
-    "[A] [ 47.3s] n=18: failed (47.3s)"
-   ],
-   [
-    50.17,
-    "[A] [ 47.3s] try n=18 (random)"
-   ],
-   [
-    51.82,
-    "[A] [ 48.9s] n=18: failed (48.9s)"
-   ],
-   [
-    51.82,
-    "[A] [ 48.9s] try n=18 (random)"
-   ],
-   [
-    51.85,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 3.4"
-   ],
-   [
-    51.85,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 10.9"
-   ],
-   [
-    53.66,
-    "[A] [ 50.8s] n=18: failed (50.8s)"
-   ],
-   [
-    53.66,
-    "[A] [ 50.8s] ceiling: n=18 failed 25 times with different configs"
-   ],
-   [
-    53.75,
-    "[A] {\"valid\": true, \"n\": 17, \"WA\": 1839264.5822735, \"utilization\": 0.7956372686362778, \"errors\": [], \"n_max\": 21, \"A_set\": 421219.7304545}"
-   ]
-  ]
- },
  "000317": {
   "n_A": 27,
   "n_B": 31,
@@ -24889,469 +24423,6 @@
    [
     39.52,
     "[A] {\"valid\": true, \"n\": 26, \"WA\": 3459001.756492, \"utilization\": 0.6156664715008889, \"errors\": [], \"n_max\": 42, \"A_set\": 213115.31705800002}"
-   ]
-  ]
- },
- "000527": {
-  "n_A": 22,
-  "n_B": 21,
-  "chosen": "A",
-  "time": 41.9,
-  "t_A": 8.9,
-  "t_B": 2.3,
-  "t_win": 8.9,
-  "reason": "c\u1ea3 hai \u0111\u00e3 xong",
-  "wall": 41.9,
-  "events": [
-   [
-    2.02,
-    "B",
-    20
-   ],
-   [
-    2.72,
-    "B",
-    21
-   ],
-   [
-    6.63,
-    "A",
-    20
-   ],
-   [
-    8.94,
-    "A",
-    22
-   ]
-  ],
-  "log": [
-   [
-    1.62,
-    "[B] [Stage 0 block_tiling] floor k=19/26 (1.36s)"
-   ],
-   [
-    1.89,
-    "[B] [Stage 0 strip_probe] k=20/26 SUCCESS (1.63s)"
-   ],
-   [
-    2.27,
-    "[B] [Stage 1 BLF] k=21/26 SUCCESS (2.01s)"
-   ],
-   [
-    2.81,
-    "[A] [  0.0s] device: cuda (NVIDIA GeForce RTX 4060 Laptop GPU)"
-   ],
-   [
-    2.82,
-    "[A] [  0.0s] success model: start at n=22, then step by probability"
-   ],
-   [
-    2.82,
-    "[A] [  0.0s] ML predicted n=22 (r=0.854); probe n=6, then aim for 22"
-   ],
-   [
-    2.96,
-    "[B] Traceback (most recent call last):"
-   ],
-   [
-    2.96,
-    "[B]   File \"C:\\Users\\kelly\\OneDrive\\Desktop\\hkt-2026\\ithackathon-2026-nesting\\solve.py\", line 94, in <module>"
-   ],
-   [
-    2.96,
-    "[B]     main()"
-   ],
-   [
-    2.96,
-    "[B]     ~~~~^^"
-   ],
-   [
-    2.96,
-    "[B]   File \"C:\\Users\\kelly\\OneDrive\\Desktop\\hkt-2026\\ithackathon-2026-nesting\\solve.py\", line 64, in main"
-   ],
-   [
-    2.96,
-    "[B]     result = solve_instance("
-   ],
-   [
-    2.96,
-    "[B]         instance=instance,"
-   ],
-   [
-    2.96,
-    "[B]     ...<9 lines>..."
-   ],
-   [
-    2.96,
-    "[B]         on_improve=_on_improve,"
-   ],
-   [
-    2.96,
-    "[B]     )"
-   ],
-   [
-    2.96,
-    "[B]   File \"C:\\Users\\kelly\\OneDrive\\Desktop\\hkt-2026\\ithackathon-2026-nesting\\nesting\\search.py\", line 988, in solve_instance"
-   ],
-   [
-    2.96,
-    "[B]     _, best_placements, attempts_log, best_time = _solve_with_cpp("
-   ],
-   [
-    2.96,
-    "[B]                                                   ~~~~~~~~~~~~~~~^"
-   ],
-   [
-    2.96,
-    "[B]         instance=instance,"
-   ],
-   [
-    2.96,
-    "[B]         ^^^^^^^^^^^^^^^^^^"
-   ],
-   [
-    2.96,
-    "[B]     ...<12 lines>..."
-   ],
-   [
-    2.96,
-    "[B]         on_improve=on_improve,"
-   ],
-   [
-    2.96,
-    "[B]         ^^^^^^^^^^^^^^^^^^^^^^"
-   ],
-   [
-    2.96,
-    "[B]     )"
-   ],
-   [
-    2.96,
-    "[B]     ^"
-   ],
-   [
-    2.96,
-    "[B]   File \"C:\\Users\\kelly\\OneDrive\\Desktop\\hkt-2026\\ithackathon-2026-nesting\\nesting\\search.py\", line 665, in _solve_with_cpp"
-   ],
-   [
-    2.96,
-    "[B]     _record_best(best_k, best_placements)"
-   ],
-   [
-    2.96,
-    "[B]     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^"
-   ],
-   [
-    2.96,
-    "[B]   File \"C:\\Users\\kelly\\OneDrive\\Desktop\\hkt-2026\\ithackathon-2026-nesting\\nesting\\search.py\", line 490, in _record_best"
-   ],
-   [
-    2.96,
-    "[B]     on_improve(k_val, pls)"
-   ],
-   [
-    2.96,
-    "[B]     ~~~~~~~~~~^^^^^^^^^^^^"
-   ],
-   [
-    2.96,
-    "[B]   File \"C:\\Users\\kelly\\OneDrive\\Desktop\\hkt-2026\\ithackathon-2026-nesting\\solve.py\", line 62, in _on_improve"
-   ],
-   [
-    2.96,
-    "[B]     os.replace(tmp_path, out_path)"
-   ],
-   [
-    2.96,
-    "[B]     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^"
-   ],
-   [
-    2.96,
-    "[B] PermissionError: [WinError 5] Access is denied: 'C:\\\\Users\\\\kelly\\\\AppData\\\\Local\\\\Temp\\\\hybrid_jz2mh77m\\\\B.json.tmp' -> 'C:\\\\Users\\\\kelly\\\\AppData\\\\Local\\\\Temp\\\\hybrid_jz2mh77m\\\\B.json'"
-   ],
-   [
-    5.03,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 2.3"
-   ],
-   [
-    5.03,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, ch\u01b0a c\u00f3 l\u1eddi gi\u1ea3i"
-   ],
-   [
-    6.52,
-    "[A] [  3.7s] block tiling: 20 sets, 20 after check (3.7s)"
-   ],
-   [
-    6.54,
-    "[A] [  3.7s] try n=22 (static (24 angles))"
-   ],
-   [
-    8.92,
-    "[A] [  6.1s] n=22: OK, after check 22 (6.1s)"
-   ],
-   [
-    8.94,
-    "[A] [  6.1s] try n=23 (static (24 angles))"
-   ],
-   [
-    10.05,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 2.3"
-   ],
-   [
-    10.05,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 8.9"
-   ],
-   [
-    10.51,
-    "[A] [  7.7s] n=23: failed (7.7s)"
-   ],
-   [
-    10.51,
-    "[A] [  7.7s] try n=23 (area+contact)"
-   ],
-   [
-    11.7,
-    "[A] [  8.9s] n=23: failed (8.9s)"
-   ],
-   [
-    11.7,
-    "[A] [  8.9s] try n=23 (random)"
-   ],
-   [
-    12.85,
-    "[A] [ 10.0s] n=23: failed (10.0s)"
-   ],
-   [
-    12.85,
-    "[A] [ 10.0s] try n=23 (random)"
-   ],
-   [
-    14.13,
-    "[A] [ 11.3s] n=23: failed (11.3s)"
-   ],
-   [
-    14.13,
-    "[A] [ 11.3s] try n=23 (random)"
-   ],
-   [
-    15.26,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 2.3"
-   ],
-   [
-    15.26,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 8.9"
-   ],
-   [
-    15.48,
-    "[A] [ 12.7s] n=23: failed (12.7s)"
-   ],
-   [
-    15.49,
-    "[A] [ 12.7s] try n=23 (random)"
-   ],
-   [
-    16.65,
-    "[A] [ 13.8s] n=23: failed (13.8s)"
-   ],
-   [
-    16.65,
-    "[A] [ 13.8s] try n=23 (random)"
-   ],
-   [
-    17.82,
-    "[A] [ 15.0s] n=23: failed (15.0s)"
-   ],
-   [
-    17.82,
-    "[A] [ 15.0s] try n=23 (random)"
-   ],
-   [
-    19.14,
-    "[A] [ 16.3s] n=23: failed (16.3s)"
-   ],
-   [
-    19.14,
-    "[A] [ 16.3s] try n=23 (random)"
-   ],
-   [
-    20.47,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 2.3"
-   ],
-   [
-    20.47,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 8.9"
-   ],
-   [
-    20.47,
-    "[A] [ 17.7s] n=23: failed (17.7s)"
-   ],
-   [
-    20.47,
-    "[A] [ 17.7s] try n=23 (random)"
-   ],
-   [
-    21.73,
-    "[A] [ 18.9s] n=23: failed (18.9s)"
-   ],
-   [
-    21.73,
-    "[A] [ 18.9s] try n=23 (random)"
-   ],
-   [
-    22.87,
-    "[A] [ 20.1s] n=23: failed (20.1s)"
-   ],
-   [
-    22.87,
-    "[A] [ 20.1s] try n=23 (random)"
-   ],
-   [
-    24.16,
-    "[A] [ 21.4s] n=23: failed (21.4s)"
-   ],
-   [
-    24.16,
-    "[A] [ 21.4s] try n=23 (random)"
-   ],
-   [
-    25.49,
-    "[A] [ 22.7s] n=23: failed (22.7s)"
-   ],
-   [
-    25.49,
-    "[A] [ 22.7s] try n=23 (random)"
-   ],
-   [
-    25.67,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 2.3"
-   ],
-   [
-    25.67,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 8.9"
-   ],
-   [
-    26.56,
-    "[A] [ 23.8s] n=23: failed (23.8s)"
-   ],
-   [
-    26.56,
-    "[A] [ 23.8s] try n=23 (random)"
-   ],
-   [
-    27.91,
-    "[A] [ 25.1s] n=23: failed (25.1s)"
-   ],
-   [
-    27.91,
-    "[A] [ 25.1s] try n=23 (random)"
-   ],
-   [
-    29.15,
-    "[A] [ 26.3s] n=23: failed (26.3s)"
-   ],
-   [
-    29.15,
-    "[A] [ 26.3s] try n=23 (random)"
-   ],
-   [
-    30.37,
-    "[A] [ 27.6s] n=23: failed (27.6s)"
-   ],
-   [
-    30.37,
-    "[A] [ 27.6s] try n=23 (random)"
-   ],
-   [
-    30.88,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 2.3"
-   ],
-   [
-    30.88,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 8.9"
-   ],
-   [
-    31.75,
-    "[A] [ 28.9s] n=23: failed (28.9s)"
-   ],
-   [
-    31.75,
-    "[A] [ 28.9s] try n=23 (random)"
-   ],
-   [
-    32.9,
-    "[A] [ 30.1s] n=23: failed (30.1s)"
-   ],
-   [
-    32.9,
-    "[A] [ 30.1s] try n=23 (random)"
-   ],
-   [
-    34.19,
-    "[A] [ 31.4s] n=23: failed (31.4s)"
-   ],
-   [
-    34.19,
-    "[A] [ 31.4s] try n=23 (random)"
-   ],
-   [
-    35.34,
-    "[A] [ 32.5s] n=23: failed (32.5s)"
-   ],
-   [
-    35.35,
-    "[A] [ 32.5s] try n=23 (random)"
-   ],
-   [
-    36.08,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 2.3"
-   ],
-   [
-    36.08,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 8.9"
-   ],
-   [
-    36.59,
-    "[A] [ 33.8s] n=23: failed (33.8s)"
-   ],
-   [
-    36.59,
-    "[A] [ 33.8s] try n=23 (random)"
-   ],
-   [
-    37.87,
-    "[A] [ 35.1s] n=23: failed (35.1s)"
-   ],
-   [
-    37.87,
-    "[A] [ 35.1s] try n=23 (random)"
-   ],
-   [
-    38.99,
-    "[A] [ 36.2s] n=23: failed (36.2s)"
-   ],
-   [
-    38.99,
-    "[A] [ 36.2s] try n=23 (random)"
-   ],
-   [
-    40.37,
-    "[A] [ 37.6s] n=23: failed (37.6s)"
-   ],
-   [
-    40.37,
-    "[A] [ 37.6s] ceiling: n=23 failed 25 times with different configs"
-   ],
-   [
-    40.45,
-    "[A] {\"valid\": true, \"n\": 22, \"WA\": 1605264.563889999, \"utilization\": 0.821637270678889, \"errors\": [], \"n_max\": 26, \"A_set\": 336124.338005}"
-   ],
-   [
-    41.29,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 2.3"
-   ],
-   [
-    41.29,
-    "[A] A Fourier/GPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 8.9"
    ]
   ]
  },
@@ -31980,540 +31051,6 @@
    ]
   ]
  },
- "000895": {
-  "n_A": 37,
-  "n_B": 35,
-  "chosen": "A",
-  "time": 73.4,
-  "t_A": 20.5,
-  "t_B": 9.1,
-  "t_win": 20.5,
-  "reason": "c\u1ea3 hai \u0111\u00e3 xong",
-  "wall": 73.4,
-  "events": [
-   [
-    2.01,
-    "B",
-    30
-   ],
-   [
-    4.46,
-    "B",
-    33
-   ],
-   [
-    5.39,
-    "B",
-    34
-   ],
-   [
-    9.07,
-    "A",
-    32
-   ],
-   [
-    9.54,
-    "B",
-    35
-   ],
-   [
-    14.81,
-    "A",
-    36
-   ],
-   [
-    20.88,
-    "A",
-    37
-   ]
-  ],
-  "log": [
-   [
-    1.7,
-    "[B] [Stage 0 block_tiling] floor k=30/42 (1.35s)"
-   ],
-   [
-    3.43,
-    "[A] [  0.0s] device: cuda (NVIDIA GeForce RTX 4060 Laptop GPU)"
-   ],
-   [
-    3.44,
-    "[A] [  0.0s] success model: start at n=36, then step by probability"
-   ],
-   [
-    3.44,
-    "[A] [  0.0s] ML predicted n=36 (r=0.857); probe n=9, then aim for 36"
-   ],
-   [
-    4.26,
-    "[B] [Stage 1 BLF] k=32/42 SUCCESS (3.91s)"
-   ],
-   [
-    4.67,
-    "[B] [Stage 1 BLF] k=33/42 SUCCESS (4.33s)"
-   ],
-   [
-    5.04,
-    "[B] [Stage 1 BLF] k=34/42 SUCCESS (4.69s)"
-   ],
-   [
-    5.87,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 5.0"
-   ],
-   [
-    5.87,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, ch\u01b0a c\u00f3 l\u1eddi gi\u1ea3i"
-   ],
-   [
-    9.03,
-    "[A] [  5.6s] block tiling: 32 sets, 32 after check (5.6s)"
-   ],
-   [
-    9.06,
-    "[A] [  5.6s] try n=36 (static (24 angles))"
-   ],
-   [
-    9.09,
-    "[B] [Stage 2 BLF] k=35/42 SUCCESS (8.73s)"
-   ],
-   [
-    9.83,
-    "[B] Traceback (most recent call last):"
-   ],
-   [
-    9.83,
-    "[B]   File \"C:\\Users\\kelly\\OneDrive\\Desktop\\hkt-2026\\ithackathon-2026-nesting\\solve.py\", line 94, in <module>"
-   ],
-   [
-    9.83,
-    "[B]     main()"
-   ],
-   [
-    9.83,
-    "[B]     ~~~~^^"
-   ],
-   [
-    9.83,
-    "[B]   File \"C:\\Users\\kelly\\OneDrive\\Desktop\\hkt-2026\\ithackathon-2026-nesting\\solve.py\", line 64, in main"
-   ],
-   [
-    9.83,
-    "[B]     result = solve_instance("
-   ],
-   [
-    9.83,
-    "[B]         instance=instance,"
-   ],
-   [
-    9.83,
-    "[B]     ...<9 lines>..."
-   ],
-   [
-    9.83,
-    "[B]         on_improve=_on_improve,"
-   ],
-   [
-    9.83,
-    "[B]     )"
-   ],
-   [
-    9.83,
-    "[B]   File \"C:\\Users\\kelly\\OneDrive\\Desktop\\hkt-2026\\ithackathon-2026-nesting\\nesting\\search.py\", line 988, in solve_instance"
-   ],
-   [
-    9.83,
-    "[B]     _, best_placements, attempts_log, best_time = _solve_with_cpp("
-   ],
-   [
-    9.83,
-    "[B]                                                   ~~~~~~~~~~~~~~~^"
-   ],
-   [
-    9.83,
-    "[B]         instance=instance,"
-   ],
-   [
-    9.83,
-    "[B]         ^^^^^^^^^^^^^^^^^^"
-   ],
-   [
-    9.83,
-    "[B]     ...<12 lines>..."
-   ],
-   [
-    9.83,
-    "[B]         on_improve=on_improve,"
-   ],
-   [
-    9.83,
-    "[B]         ^^^^^^^^^^^^^^^^^^^^^^"
-   ],
-   [
-    9.83,
-    "[B]     )"
-   ],
-   [
-    9.83,
-    "[B]     ^"
-   ],
-   [
-    9.83,
-    "[B]   File \"C:\\Users\\kelly\\OneDrive\\Desktop\\hkt-2026\\ithackathon-2026-nesting\\nesting\\search.py\", line 759, in _solve_with_cpp"
-   ],
-   [
-    9.83,
-    "[B]     _record_best(best_k, best_placements)"
-   ],
-   [
-    9.83,
-    "[B]     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^"
-   ],
-   [
-    9.83,
-    "[B]   File \"C:\\Users\\kelly\\OneDrive\\Desktop\\hkt-2026\\ithackathon-2026-nesting\\nesting\\search.py\", line 490, in _record_best"
-   ],
-   [
-    9.83,
-    "[B]     on_improve(k_val, pls)"
-   ],
-   [
-    9.83,
-    "[B]     ~~~~~~~~~~^^^^^^^^^^^^"
-   ],
-   [
-    9.83,
-    "[B]   File \"C:\\Users\\kelly\\OneDrive\\Desktop\\hkt-2026\\ithackathon-2026-nesting\\solve.py\", line 62, in _on_improve"
-   ],
-   [
-    9.83,
-    "[B]     os.replace(tmp_path, out_path)"
-   ],
-   [
-    9.83,
-    "[B]     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^"
-   ],
-   [
-    9.83,
-    "[B] PermissionError: [WinError 5] Access is denied: 'C:\\\\Users\\\\kelly\\\\AppData\\\\Local\\\\Temp\\\\hybrid_wsj4v3h0\\\\B.json.tmp' -> 'C:\\\\Users\\\\kelly\\\\AppData\\\\Local\\\\Temp\\\\hybrid_wsj4v3h0\\\\B.json'"
-   ],
-   [
-    10.4,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 9.1"
-   ],
-   [
-    10.4,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 9.1"
-   ],
-   [
-    14.59,
-    "[A] [ 11.2s] n=36: OK, after check 36 (11.2s)"
-   ],
-   [
-    14.62,
-    "[A] [ 11.2s] try n=37 (static (24 angles))"
-   ],
-   [
-    15.68,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 9.1"
-   ],
-   [
-    15.68,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 14.6"
-   ],
-   [
-    20.48,
-    "[A] [ 17.1s] n=37: OK, after check 37 (17.1s)"
-   ],
-   [
-    20.52,
-    "[A] [ 17.1s] try n=38 (static (24 angles))"
-   ],
-   [
-    21.42,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 9.1"
-   ],
-   [
-    21.42,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 20.5"
-   ],
-   [
-    22.31,
-    "[A] [ 18.9s] n=38: failed (18.9s)"
-   ],
-   [
-    22.31,
-    "[A] [ 18.9s] try n=38 (area+contact)"
-   ],
-   [
-    25.02,
-    "[A] [ 21.6s] n=38: failed (21.6s)"
-   ],
-   [
-    25.03,
-    "[A] [ 21.6s] try n=38 (random)"
-   ],
-   [
-    26.23,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 9.1"
-   ],
-   [
-    26.23,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 20.5"
-   ],
-   [
-    27.76,
-    "[A] [ 24.3s] n=38: failed (24.3s)"
-   ],
-   [
-    27.76,
-    "[A] [ 24.3s] try n=38 (random)"
-   ],
-   [
-    29.16,
-    "[A] [ 25.7s] n=38: failed (25.7s)"
-   ],
-   [
-    29.16,
-    "[A] [ 25.7s] try n=38 (random)"
-   ],
-   [
-    30.62,
-    "[A] [ 27.2s] n=38: failed (27.2s)"
-   ],
-   [
-    30.63,
-    "[A] [ 27.2s] try n=38 (random)"
-   ],
-   [
-    31.44,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 9.1"
-   ],
-   [
-    31.44,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 20.5"
-   ],
-   [
-    31.85,
-    "[A] [ 28.4s] n=38: failed (28.4s)"
-   ],
-   [
-    31.85,
-    "[A] [ 28.4s] try n=38 (random)"
-   ],
-   [
-    35.09,
-    "[A] [ 31.7s] n=38: failed (31.7s)"
-   ],
-   [
-    35.09,
-    "[A] [ 31.7s] try n=38 (random)"
-   ],
-   [
-    36.2,
-    "[A] [ 32.8s] n=38: failed (32.8s)"
-   ],
-   [
-    36.2,
-    "[A] [ 32.8s] try n=38 (random)"
-   ],
-   [
-    36.64,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 9.1"
-   ],
-   [
-    36.64,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 20.5"
-   ],
-   [
-    39.31,
-    "[A] [ 35.9s] n=38: failed (35.9s)"
-   ],
-   [
-    39.31,
-    "[A] [ 35.9s] try n=38 (random)"
-   ],
-   [
-    41.85,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 9.1"
-   ],
-   [
-    41.85,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 20.5"
-   ],
-   [
-    41.97,
-    "[A] [ 38.5s] n=38: failed (38.5s)"
-   ],
-   [
-    41.97,
-    "[A] [ 38.5s] try n=38 (random)"
-   ],
-   [
-    43.16,
-    "[A] [ 39.7s] n=38: failed (39.7s)"
-   ],
-   [
-    43.16,
-    "[A] [ 39.7s] try n=38 (random)"
-   ],
-   [
-    45.91,
-    "[A] [ 42.5s] n=38: failed (42.5s)"
-   ],
-   [
-    45.92,
-    "[A] [ 42.5s] try n=38 (random)"
-   ],
-   [
-    47.05,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 9.1"
-   ],
-   [
-    47.05,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 20.5"
-   ],
-   [
-    48.68,
-    "[A] [ 45.3s] n=38: failed (45.3s)"
-   ],
-   [
-    48.68,
-    "[A] [ 45.3s] try n=38 (random)"
-   ],
-   [
-    49.88,
-    "[A] [ 46.5s] n=38: failed (46.5s)"
-   ],
-   [
-    49.88,
-    "[A] [ 46.5s] try n=38 (random)"
-   ],
-   [
-    52.26,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 9.1"
-   ],
-   [
-    52.26,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 20.5"
-   ],
-   [
-    52.76,
-    "[A] [ 49.3s] n=38: failed (49.3s)"
-   ],
-   [
-    52.76,
-    "[A] [ 49.3s] try n=38 (random)"
-   ],
-   [
-    54.08,
-    "[A] [ 50.7s] n=38: failed (50.7s)"
-   ],
-   [
-    54.08,
-    "[A] [ 50.7s] try n=38 (random)"
-   ],
-   [
-    56.66,
-    "[A] [ 53.2s] n=38: failed (53.2s)"
-   ],
-   [
-    56.66,
-    "[A] [ 53.2s] try n=38 (random)"
-   ],
-   [
-    57.46,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 9.1"
-   ],
-   [
-    57.46,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 20.5"
-   ],
-   [
-    58.0,
-    "[A] [ 54.6s] n=38: failed (54.6s)"
-   ],
-   [
-    58.0,
-    "[A] [ 54.6s] try n=38 (random)"
-   ],
-   [
-    59.36,
-    "[A] [ 55.9s] n=38: failed (55.9s)"
-   ],
-   [
-    59.36,
-    "[A] [ 55.9s] try n=38 (random)"
-   ],
-   [
-    60.75,
-    "[A] [ 57.3s] n=38: failed (57.3s)"
-   ],
-   [
-    60.75,
-    "[A] [ 57.3s] try n=38 (random)"
-   ],
-   [
-    62.67,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 9.1"
-   ],
-   [
-    62.67,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 20.5"
-   ],
-   [
-    63.44,
-    "[A] [ 60.0s] n=38: failed (60.0s)"
-   ],
-   [
-    63.44,
-    "[A] [ 60.0s] try n=38 (random)"
-   ],
-   [
-    66.14,
-    "[A] [ 62.7s] n=38: failed (62.7s)"
-   ],
-   [
-    66.14,
-    "[A] [ 62.7s] try n=38 (random)"
-   ],
-   [
-    67.87,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 9.1"
-   ],
-   [
-    67.87,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 20.5"
-   ],
-   [
-    68.91,
-    "[A] [ 65.5s] n=38: failed (65.5s)"
-   ],
-   [
-    68.91,
-    "[A] [ 65.5s] try n=38 (random)"
-   ],
-   [
-    70.26,
-    "[A] [ 66.8s] n=38: failed (66.8s)"
-   ],
-   [
-    70.26,
-    "[A] [ 66.8s] try n=38 (random)"
-   ],
-   [
-    71.67,
-    "[A] [ 68.2s] n=38: failed (68.2s)"
-   ],
-   [
-    71.67,
-    "[A] [ 68.2s] ceiling: n=38 failed 25 times with different configs"
-   ],
-   [
-    71.81,
-    "[A] {\"valid\": true, \"n\": 37, \"WA\": 1211538.3705910016, \"utilization\": 0.8653846254898887, \"errors\": [], \"n_max\": 42, \"A_set\": 210498.96295699995}"
-   ]
-  ]
- },
  "000904": {
   "n_A": 17,
   "n_B": 16,
@@ -34725,432 +33262,6 @@
    ]
   ]
  },
- "000953": {
-  "n_A": 9,
-  "n_B": 8,
-  "chosen": "A",
-  "time": 31.4,
-  "t_A": 9.7,
-  "t_B": 5.5,
-  "t_win": 9.7,
-  "reason": "c\u1ea3 hai \u0111\u00e3 xong",
-  "wall": 31.4,
-  "events": [
-   [
-    5.62,
-    "B",
-    8
-   ],
-   [
-    7.92,
-    "A",
-    8
-   ],
-   [
-    9.8,
-    "A",
-    9
-   ]
-  ],
-  "log": [
-   [
-    2.78,
-    "[A] [  0.0s] device: cuda (NVIDIA GeForce RTX 4060 Laptop GPU)"
-   ],
-   [
-    2.79,
-    "[A] [  0.0s] success model: start at n=9, then step by probability"
-   ],
-   [
-    2.79,
-    "[A] [  0.0s] ML predicted n=9 (r=0.842); probe n=3, then aim for 9"
-   ],
-   [
-    5.22,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, ch\u01b0a c\u00f3 l\u1eddi gi\u1ea3i"
-   ],
-   [
-    5.22,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, ch\u01b0a c\u00f3 l\u1eddi gi\u1ea3i"
-   ],
-   [
-    5.51,
-    "[B] [Stage 0 block_tiling] floor k=8/11 (5.27s)"
-   ],
-   [
-    5.87,
-    "[B] Traceback (most recent call last):"
-   ],
-   [
-    5.87,
-    "[B]   File \"C:\\Users\\kelly\\OneDrive\\Desktop\\hkt-2026\\ithackathon-2026-nesting\\solve.py\", line 94, in <module>"
-   ],
-   [
-    5.87,
-    "[B]     main()"
-   ],
-   [
-    5.87,
-    "[B]     ~~~~^^"
-   ],
-   [
-    5.87,
-    "[B]   File \"C:\\Users\\kelly\\OneDrive\\Desktop\\hkt-2026\\ithackathon-2026-nesting\\solve.py\", line 64, in main"
-   ],
-   [
-    5.87,
-    "[B]     result = solve_instance("
-   ],
-   [
-    5.87,
-    "[B]         instance=instance,"
-   ],
-   [
-    5.87,
-    "[B]     ...<9 lines>..."
-   ],
-   [
-    5.87,
-    "[B]         on_improve=_on_improve,"
-   ],
-   [
-    5.87,
-    "[B]     )"
-   ],
-   [
-    5.87,
-    "[B]   File \"C:\\Users\\kelly\\OneDrive\\Desktop\\hkt-2026\\ithackathon-2026-nesting\\nesting\\search.py\", line 988, in solve_instance"
-   ],
-   [
-    5.87,
-    "[B]     _, best_placements, attempts_log, best_time = _solve_with_cpp("
-   ],
-   [
-    5.87,
-    "[B]                                                   ~~~~~~~~~~~~~~~^"
-   ],
-   [
-    5.87,
-    "[B]         instance=instance,"
-   ],
-   [
-    5.87,
-    "[B]         ^^^^^^^^^^^^^^^^^^"
-   ],
-   [
-    5.87,
-    "[B]     ...<12 lines>..."
-   ],
-   [
-    5.87,
-    "[B]         on_improve=on_improve,"
-   ],
-   [
-    5.87,
-    "[B]         ^^^^^^^^^^^^^^^^^^^^^^"
-   ],
-   [
-    5.87,
-    "[B]     )"
-   ],
-   [
-    5.87,
-    "[B]     ^"
-   ],
-   [
-    5.87,
-    "[B]   File \"C:\\Users\\kelly\\OneDrive\\Desktop\\hkt-2026\\ithackathon-2026-nesting\\nesting\\search.py\", line 665, in _solve_with_cpp"
-   ],
-   [
-    5.87,
-    "[B]     _record_best(best_k, best_placements)"
-   ],
-   [
-    5.87,
-    "[B]     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^"
-   ],
-   [
-    5.87,
-    "[B]   File \"C:\\Users\\kelly\\OneDrive\\Desktop\\hkt-2026\\ithackathon-2026-nesting\\nesting\\search.py\", line 490, in _record_best"
-   ],
-   [
-    5.87,
-    "[B]     on_improve(k_val, pls)"
-   ],
-   [
-    5.87,
-    "[B]     ~~~~~~~~~~^^^^^^^^^^^^"
-   ],
-   [
-    5.87,
-    "[B]   File \"C:\\Users\\kelly\\OneDrive\\Desktop\\hkt-2026\\ithackathon-2026-nesting\\solve.py\", line 62, in _on_improve"
-   ],
-   [
-    5.87,
-    "[B]     os.replace(tmp_path, out_path)"
-   ],
-   [
-    5.87,
-    "[B]     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^"
-   ],
-   [
-    5.87,
-    "[B] PermissionError: [WinError 5] Access is denied: 'C:\\\\Users\\\\kelly\\\\AppData\\\\Local\\\\Temp\\\\hybrid_d93bpoe8\\\\B.json.tmp' -> 'C:\\\\Users\\\\kelly\\\\AppData\\\\Local\\\\Temp\\\\hybrid_d93bpoe8\\\\B.json'"
-   ],
-   [
-    7.91,
-    "[A] [  5.1s] block tiling: 8 sets, 8 after check (5.1s)"
-   ],
-   [
-    7.92,
-    "[A] [  5.1s] try n=9 (static (24 angles))"
-   ],
-   [
-    9.67,
-    "[A] [  6.9s] n=9: OK, after check 9 (6.9s)"
-   ],
-   [
-    9.68,
-    "[A] [  6.9s] try n=10 (static (24 angles))"
-   ],
-   [
-    10.47,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 5.5"
-   ],
-   [
-    10.47,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 9.7"
-   ],
-   [
-    10.69,
-    "[A] [  7.9s] n=10: failed (7.9s)"
-   ],
-   [
-    10.69,
-    "[A] [  7.9s] try n=10 (area+contact)"
-   ],
-   [
-    11.38,
-    "[A] [  8.6s] n=10: failed (8.6s)"
-   ],
-   [
-    11.39,
-    "[A] [  8.6s] try n=10 (random)"
-   ],
-   [
-    12.14,
-    "[A] [  9.4s] n=10: failed (9.4s)"
-   ],
-   [
-    12.15,
-    "[A] [  9.4s] try n=10 (random)"
-   ],
-   [
-    13.21,
-    "[A] [ 10.4s] n=10: failed (10.4s)"
-   ],
-   [
-    13.21,
-    "[A] [ 10.4s] try n=10 (random)"
-   ],
-   [
-    14.17,
-    "[A] [ 11.4s] n=10: failed (11.4s)"
-   ],
-   [
-    14.18,
-    "[A] [ 11.4s] try n=10 (random)"
-   ],
-   [
-    14.92,
-    "[A] [ 12.1s] n=10: failed (12.1s)"
-   ],
-   [
-    14.92,
-    "[A] [ 12.1s] try n=10 (random)"
-   ],
-   [
-    15.58,
-    "[A] [ 12.8s] n=10: failed (12.8s)"
-   ],
-   [
-    15.58,
-    "[A] [ 12.8s] try n=10 (random)"
-   ],
-   [
-    15.68,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 5.5"
-   ],
-   [
-    15.68,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 9.7"
-   ],
-   [
-    16.27,
-    "[A] [ 13.5s] n=10: failed (13.5s)"
-   ],
-   [
-    16.27,
-    "[A] [ 13.5s] try n=10 (random)"
-   ],
-   [
-    17.16,
-    "[A] [ 14.4s] n=10: failed (14.4s)"
-   ],
-   [
-    17.16,
-    "[A] [ 14.4s] try n=10 (random)"
-   ],
-   [
-    17.96,
-    "[A] [ 15.2s] n=10: failed (15.2s)"
-   ],
-   [
-    17.96,
-    "[A] [ 15.2s] try n=10 (random)"
-   ],
-   [
-    18.69,
-    "[A] [ 15.9s] n=10: failed (15.9s)"
-   ],
-   [
-    18.69,
-    "[A] [ 15.9s] try n=10 (random)"
-   ],
-   [
-    19.6,
-    "[A] [ 16.8s] n=10: failed (16.8s)"
-   ],
-   [
-    19.6,
-    "[A] [ 16.8s] try n=10 (random)"
-   ],
-   [
-    20.53,
-    "[A] [ 17.8s] n=10: failed (17.8s)"
-   ],
-   [
-    20.53,
-    "[A] [ 17.8s] try n=10 (random)"
-   ],
-   [
-    20.89,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 5.5"
-   ],
-   [
-    20.89,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 9.7"
-   ],
-   [
-    21.24,
-    "[A] [ 18.5s] n=10: failed (18.5s)"
-   ],
-   [
-    21.24,
-    "[A] [ 18.5s] try n=10 (random)"
-   ],
-   [
-    22.04,
-    "[A] [ 19.3s] n=10: failed (19.3s)"
-   ],
-   [
-    22.04,
-    "[A] [ 19.3s] try n=10 (random)"
-   ],
-   [
-    22.86,
-    "[A] [ 20.1s] n=10: failed (20.1s)"
-   ],
-   [
-    22.86,
-    "[A] [ 20.1s] try n=10 (random)"
-   ],
-   [
-    23.59,
-    "[A] [ 20.8s] n=10: failed (20.8s)"
-   ],
-   [
-    23.59,
-    "[A] [ 20.8s] try n=10 (random)"
-   ],
-   [
-    24.36,
-    "[A] [ 21.6s] n=10: failed (21.6s)"
-   ],
-   [
-    24.36,
-    "[A] [ 21.6s] try n=10 (random)"
-   ],
-   [
-    25.18,
-    "[A] [ 22.4s] n=10: failed (22.4s)"
-   ],
-   [
-    25.18,
-    "[A] [ 22.4s] try n=10 (random)"
-   ],
-   [
-    26.04,
-    "[A] [ 23.3s] n=10: failed (23.3s)"
-   ],
-   [
-    26.04,
-    "[A] [ 23.3s] try n=10 (random)"
-   ],
-   [
-    26.09,
-    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 5.5"
-   ],
-   [
-    26.09,
-    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 9.7"
-   ],
-   [
-    26.74,
-    "[A] [ 24.0s] n=10: failed (24.0s)"
-   ],
-   [
-    26.74,
-    "[A] [ 24.0s] try n=10 (random)"
-   ],
-   [
-    27.56,
-    "[A] [ 24.8s] n=10: failed (24.8s)"
-   ],
-   [
-    27.56,
-    "[A] [ 24.8s] try n=10 (random)"
-   ],
-   [
-    28.35,
-    "[A] [ 25.6s] n=10: failed (25.6s)"
-   ],
-   [
-    28.35,
-    "[A] [ 25.6s] try n=10 (random)"
-   ],
-   [
-    29.17,
-    "[A] [ 26.4s] n=10: failed (26.4s)"
-   ],
-   [
-    29.17,
-    "[A] [ 26.4s] try n=10 (random)"
-   ],
-   [
-    30.16,
-    "[A] [ 27.4s] n=10: failed (27.4s)"
-   ],
-   [
-    30.16,
-    "[A] [ 27.4s] ceiling: n=10 failed 25 times with different configs"
-   ],
-   [
-    30.2,
-    "[A] {\"valid\": true, \"n\": 9, \"WA\": 2131027.2581579993, \"utilization\": 0.763219193538, \"errors\": [], \"n_max\": 11, \"A_set\": 763219.1935380001}"
-   ]
-  ]
- },
  "000978": {
   "n_A": 7,
   "n_B": 8,
@@ -36489,6 +34600,1350 @@
    [
     47.02,
     "[A] A Fourier/GPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 7.4"
+   ]
+  ]
+ },
+ "000303": {
+  "n_A": 16,
+  "n_B": 17,
+  "chosen": "B",
+  "time": 56.8,
+  "t_A": 9.2,
+  "t_B": 4.4,
+  "t_win": 4.4,
+  "reason": "c\u1ea3 hai \u0111\u00e3 xong",
+  "wall": 56.8,
+  "events": [
+   [
+    3.62,
+    "B",
+    16
+   ],
+   [
+    4.34,
+    "B",
+    17
+   ],
+   [
+    5.07,
+    "B",
+    17
+   ],
+   [
+    9.39,
+    "A",
+    16
+   ]
+  ],
+  "log": [
+   [
+    3.26,
+    "[B] [Stage 0 block_tiling] floor k=14/21 (2.94s)"
+   ],
+   [
+    3.71,
+    "[B] [Stage 0 strip_probe] k=16/21 SUCCESS (3.39s)"
+   ],
+   [
+    3.76,
+    "[A] [  0.0s] device: cuda (NVIDIA GeForce RTX 4060 Laptop GPU)"
+   ],
+   [
+    3.76,
+    "[A] [  0.0s] success model: start at n=17, then step by probability"
+   ],
+   [
+    3.76,
+    "[A] [  0.0s] ML predicted n=17 (r=0.818); probe n=5, then aim for 17"
+   ],
+   [
+    4.38,
+    "[B] [Stage 1 BLF] k=17/21 SUCCESS (4.06s)"
+   ],
+   [
+    5.38,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 4.4"
+   ],
+   [
+    5.38,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, ch\u01b0a c\u00f3 l\u1eddi gi\u1ea3i"
+   ],
+   [
+    9.22,
+    "[A] [  5.5s] block tiling: 16 sets, 16 after check (5.5s)"
+   ],
+   [
+    9.24,
+    "[A] [  5.5s] try n=18 (static (24 angles))"
+   ],
+   [
+    10.17,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 4.4"
+   ],
+   [
+    10.17,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 9.2"
+   ],
+   [
+    11.35,
+    "[A] [  7.6s] n=18: failed (7.6s)"
+   ],
+   [
+    11.35,
+    "[A] [  7.6s] try n=18 (area+contact)"
+   ],
+   [
+    13.12,
+    "[A] [  9.4s] n=18: failed (9.4s)"
+   ],
+   [
+    13.12,
+    "[A] [  9.4s] try n=18 (random)"
+   ],
+   [
+    14.66,
+    "[A] [ 10.9s] n=18: failed (10.9s)"
+   ],
+   [
+    14.66,
+    "[A] [ 10.9s] try n=18 (random)"
+   ],
+   [
+    15.37,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 4.4"
+   ],
+   [
+    15.37,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 9.2"
+   ],
+   [
+    16.6,
+    "[A] [ 12.9s] n=18: failed (12.9s)"
+   ],
+   [
+    16.61,
+    "[A] [ 12.9s] try n=18 (random)"
+   ],
+   [
+    18.58,
+    "[A] [ 14.8s] n=18: failed (14.8s)"
+   ],
+   [
+    18.59,
+    "[A] [ 14.8s] try n=18 (random)"
+   ],
+   [
+    20.58,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 4.4"
+   ],
+   [
+    20.58,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 9.2"
+   ],
+   [
+    20.61,
+    "[A] [ 16.9s] n=18: failed (16.9s)"
+   ],
+   [
+    20.61,
+    "[A] [ 16.9s] try n=18 (random)"
+   ],
+   [
+    22.44,
+    "[A] [ 18.7s] n=18: failed (18.7s)"
+   ],
+   [
+    22.44,
+    "[A] [ 18.7s] try n=18 (random)"
+   ],
+   [
+    24.07,
+    "[A] [ 20.3s] n=18: failed (20.3s)"
+   ],
+   [
+    24.07,
+    "[A] [ 20.3s] try n=18 (random)"
+   ],
+   [
+    25.78,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 4.4"
+   ],
+   [
+    25.78,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 9.2"
+   ],
+   [
+    26.36,
+    "[A] [ 22.6s] n=18: failed (22.6s)"
+   ],
+   [
+    26.36,
+    "[A] [ 22.6s] try n=18 (random)"
+   ],
+   [
+    28.28,
+    "[A] [ 24.5s] n=18: failed (24.5s)"
+   ],
+   [
+    28.28,
+    "[A] [ 24.5s] try n=18 (random)"
+   ],
+   [
+    29.93,
+    "[A] [ 26.2s] n=18: failed (26.2s)"
+   ],
+   [
+    29.93,
+    "[A] [ 26.2s] try n=18 (random)"
+   ],
+   [
+    30.99,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 4.4"
+   ],
+   [
+    30.99,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 9.2"
+   ],
+   [
+    31.87,
+    "[A] [ 28.1s] n=18: failed (28.1s)"
+   ],
+   [
+    31.87,
+    "[A] [ 28.1s] try n=18 (random)"
+   ],
+   [
+    33.66,
+    "[A] [ 29.9s] n=18: failed (29.9s)"
+   ],
+   [
+    33.66,
+    "[A] [ 29.9s] try n=18 (random)"
+   ],
+   [
+    35.61,
+    "[A] [ 31.9s] n=18: failed (31.9s)"
+   ],
+   [
+    35.62,
+    "[A] [ 31.9s] try n=18 (random)"
+   ],
+   [
+    36.2,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 4.4"
+   ],
+   [
+    36.2,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 9.2"
+   ],
+   [
+    37.55,
+    "[A] [ 33.8s] n=18: failed (33.8s)"
+   ],
+   [
+    37.55,
+    "[A] [ 33.8s] try n=18 (random)"
+   ],
+   [
+    39.24,
+    "[A] [ 35.5s] n=18: failed (35.5s)"
+   ],
+   [
+    39.24,
+    "[A] [ 35.5s] try n=18 (random)"
+   ],
+   [
+    41.1,
+    "[A] [ 37.4s] n=18: failed (37.4s)"
+   ],
+   [
+    41.1,
+    "[A] [ 37.4s] try n=18 (random)"
+   ],
+   [
+    41.4,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 4.4"
+   ],
+   [
+    41.4,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 9.2"
+   ],
+   [
+    43.44,
+    "[A] [ 39.7s] n=18: failed (39.7s)"
+   ],
+   [
+    43.44,
+    "[A] [ 39.7s] try n=18 (random)"
+   ],
+   [
+    45.25,
+    "[A] [ 41.5s] n=18: failed (41.5s)"
+   ],
+   [
+    45.25,
+    "[A] [ 41.5s] try n=18 (random)"
+   ],
+   [
+    45.47,
+    "[B] [Stage 3 stall_stop] best_k=17 best@4.1s now=45.2s stall=28.5s"
+   ],
+   [
+    45.61,
+    "[B] n=17/21 | util=79.56% | WA=1839264.58 mm2 | valid=True | time=45.31s"
+   ],
+   [
+    46.61,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 4.4"
+   ],
+   [
+    46.61,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 9.2"
+   ],
+   [
+    46.92,
+    "[A] [ 43.2s] n=18: failed (43.2s)"
+   ],
+   [
+    46.92,
+    "[A] [ 43.2s] try n=18 (random)"
+   ],
+   [
+    48.48,
+    "[A] [ 44.7s] n=18: failed (44.7s)"
+   ],
+   [
+    48.49,
+    "[A] [ 44.7s] try n=18 (random)"
+   ],
+   [
+    50.04,
+    "[A] [ 46.3s] n=18: failed (46.3s)"
+   ],
+   [
+    50.05,
+    "[A] [ 46.3s] try n=18 (random)"
+   ],
+   [
+    51.81,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 4.4"
+   ],
+   [
+    51.81,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 9.2"
+   ],
+   [
+    52.05,
+    "[A] [ 48.3s] n=18: failed (48.3s)"
+   ],
+   [
+    52.05,
+    "[A] [ 48.3s] try n=18 (random)"
+   ],
+   [
+    53.69,
+    "[A] [ 49.9s] n=18: failed (49.9s)"
+   ],
+   [
+    53.69,
+    "[A] [ 49.9s] try n=18 (random)"
+   ],
+   [
+    55.37,
+    "[A] [ 51.6s] n=18: failed (51.6s)"
+   ],
+   [
+    55.37,
+    "[A] [ 51.6s] ceiling: n=18 failed 25 times with different configs"
+   ],
+   [
+    55.44,
+    "[A] {\"valid\": true, \"n\": 16, \"WA\": 2260484.312728, \"utilization\": 0.7488350763635556, \"errors\": [], \"n_max\": 21, \"A_set\": 421219.7304545}"
+   ]
+  ]
+ },
+ "000527": {
+  "n_A": 20,
+  "n_B": 22,
+  "chosen": "B",
+  "time": 42.3,
+  "t_A": 6.7,
+  "t_B": 2.9,
+  "t_win": 2.9,
+  "reason": "B h\u1ebft c\u1ea3i thi\u1ec7n sau khi A xong",
+  "wall": 42.3,
+  "events": [
+   [
+    1.62,
+    "B",
+    19
+   ],
+   [
+    2.3,
+    "B",
+    21
+   ],
+   [
+    2.98,
+    "B",
+    22
+   ],
+   [
+    6.88,
+    "A",
+    20
+   ]
+  ],
+  "log": [
+   [
+    1.61,
+    "[B] [Stage 0 block_tiling] floor k=19/26 (1.36s)"
+   ],
+   [
+    1.88,
+    "[B] [Stage 0 strip_probe] k=20/26 SUCCESS (1.64s)"
+   ],
+   [
+    2.21,
+    "[B] [Stage 1 BLF] k=21/26 SUCCESS (1.97s)"
+   ],
+   [
+    2.77,
+    "[A] [  0.0s] device: cuda (NVIDIA GeForce RTX 4060 Laptop GPU)"
+   ],
+   [
+    2.78,
+    "[A] [  0.0s] success model: start at n=22, then step by probability"
+   ],
+   [
+    2.78,
+    "[A] [  0.0s] ML predicted n=22 (r=0.854); probe n=6, then aim for 22"
+   ],
+   [
+    2.87,
+    "[B] [Stage 1 BLF] k=22/26 SUCCESS (2.62s)"
+   ],
+   [
+    5.28,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 2.9"
+   ],
+   [
+    5.28,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, ch\u01b0a c\u00f3 l\u1eddi gi\u1ea3i"
+   ],
+   [
+    6.67,
+    "[A] [  3.9s] block tiling: 20 sets, 20 after check (3.9s)"
+   ],
+   [
+    6.69,
+    "[A] [  3.9s] try n=23 (static (24 angles))"
+   ],
+   [
+    8.44,
+    "[A] [  5.7s] n=23: failed (5.7s)"
+   ],
+   [
+    8.45,
+    "[A] [  5.7s] try n=23 (area+contact)"
+   ],
+   [
+    9.66,
+    "[A] [  6.9s] n=23: failed (6.9s)"
+   ],
+   [
+    9.66,
+    "[A] [  6.9s] try n=23 (random)"
+   ],
+   [
+    10.4,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 2.9"
+   ],
+   [
+    10.4,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 6.7"
+   ],
+   [
+    10.9,
+    "[A] [  8.1s] n=23: failed (8.1s)"
+   ],
+   [
+    10.9,
+    "[A] [  8.1s] try n=23 (random)"
+   ],
+   [
+    12.3,
+    "[A] [  9.5s] n=23: failed (9.5s)"
+   ],
+   [
+    12.3,
+    "[A] [  9.5s] try n=23 (random)"
+   ],
+   [
+    13.76,
+    "[A] [ 11.0s] n=23: failed (11.0s)"
+   ],
+   [
+    13.77,
+    "[A] [ 11.0s] try n=23 (random)"
+   ],
+   [
+    15.02,
+    "[A] [ 12.3s] n=23: failed (12.3s)"
+   ],
+   [
+    15.02,
+    "[A] [ 12.3s] try n=23 (random)"
+   ],
+   [
+    15.6,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 2.9"
+   ],
+   [
+    15.6,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 6.7"
+   ],
+   [
+    16.28,
+    "[A] [ 13.5s] n=23: failed (13.5s)"
+   ],
+   [
+    16.28,
+    "[A] [ 13.5s] try n=23 (random)"
+   ],
+   [
+    17.69,
+    "[A] [ 14.9s] n=23: failed (14.9s)"
+   ],
+   [
+    17.69,
+    "[A] [ 14.9s] try n=23 (random)"
+   ],
+   [
+    19.16,
+    "[A] [ 16.4s] n=23: failed (16.4s)"
+   ],
+   [
+    19.16,
+    "[A] [ 16.4s] try n=23 (random)"
+   ],
+   [
+    20.54,
+    "[A] [ 17.8s] n=23: failed (17.8s)"
+   ],
+   [
+    20.54,
+    "[A] [ 17.8s] try n=23 (random)"
+   ],
+   [
+    20.81,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 2.9"
+   ],
+   [
+    20.81,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 6.7"
+   ],
+   [
+    21.79,
+    "[A] [ 19.0s] n=23: failed (19.0s)"
+   ],
+   [
+    21.79,
+    "[A] [ 19.0s] try n=23 (random)"
+   ],
+   [
+    23.18,
+    "[A] [ 20.4s] n=23: failed (20.4s)"
+   ],
+   [
+    23.18,
+    "[A] [ 20.4s] try n=23 (random)"
+   ],
+   [
+    24.6,
+    "[A] [ 21.8s] n=23: failed (21.8s)"
+   ],
+   [
+    24.6,
+    "[A] [ 21.8s] try n=23 (random)"
+   ],
+   [
+    25.76,
+    "[A] [ 23.0s] n=23: failed (23.0s)"
+   ],
+   [
+    25.76,
+    "[A] [ 23.0s] try n=23 (random)"
+   ],
+   [
+    26.01,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 2.9"
+   ],
+   [
+    26.01,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 6.7"
+   ],
+   [
+    27.19,
+    "[A] [ 24.4s] n=23: failed (24.4s)"
+   ],
+   [
+    27.19,
+    "[A] [ 24.4s] try n=23 (random)"
+   ],
+   [
+    28.53,
+    "[A] [ 25.8s] n=23: failed (25.8s)"
+   ],
+   [
+    28.53,
+    "[A] [ 25.8s] try n=23 (random)"
+   ],
+   [
+    29.91,
+    "[A] [ 27.1s] n=23: failed (27.1s)"
+   ],
+   [
+    29.91,
+    "[A] [ 27.1s] try n=23 (random)"
+   ],
+   [
+    31.22,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 2.9"
+   ],
+   [
+    31.22,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 6.7"
+   ],
+   [
+    31.42,
+    "[A] [ 28.7s] n=23: failed (28.7s)"
+   ],
+   [
+    31.42,
+    "[A] [ 28.7s] try n=23 (random)"
+   ],
+   [
+    32.73,
+    "[A] [ 30.0s] n=23: failed (30.0s)"
+   ],
+   [
+    32.73,
+    "[A] [ 30.0s] try n=23 (random)"
+   ],
+   [
+    34.14,
+    "[A] [ 31.4s] n=23: failed (31.4s)"
+   ],
+   [
+    34.14,
+    "[A] [ 31.4s] try n=23 (random)"
+   ],
+   [
+    35.38,
+    "[A] [ 32.6s] n=23: failed (32.6s)"
+   ],
+   [
+    35.38,
+    "[A] [ 32.6s] try n=23 (random)"
+   ],
+   [
+    36.43,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 2.9"
+   ],
+   [
+    36.43,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 6.7"
+   ],
+   [
+    36.71,
+    "[A] [ 33.9s] n=23: failed (33.9s)"
+   ],
+   [
+    36.71,
+    "[A] [ 33.9s] try n=23 (random)"
+   ],
+   [
+    38.05,
+    "[A] [ 35.3s] n=23: failed (35.3s)"
+   ],
+   [
+    38.05,
+    "[A] [ 35.3s] try n=23 (random)"
+   ],
+   [
+    39.24,
+    "[A] [ 36.5s] n=23: failed (36.5s)"
+   ],
+   [
+    39.24,
+    "[A] [ 36.5s] try n=23 (random)"
+   ],
+   [
+    40.71,
+    "[A] [ 38.0s] n=23: failed (38.0s)"
+   ],
+   [
+    40.71,
+    "[A] [ 38.0s] ceiling: n=23 failed 25 times with different configs"
+   ],
+   [
+    40.78,
+    "[A] {\"valid\": true, \"n\": 20, \"WA\": 2277513.2398999995, \"utilization\": 0.7469429733444445, \"errors\": [], \"n_max\": 26, \"A_set\": 336124.338005}"
+   ],
+   [
+    41.63,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 2.9"
+   ],
+   [
+    41.63,
+    "[A] A Fourier/GPU: \u0111\u00e3 xong, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 6.7"
+   ]
+  ]
+ },
+ "000895": {
+  "n_A": 32,
+  "n_B": 38,
+  "chosen": "B",
+  "time": 43.1,
+  "t_A": 7.8,
+  "t_B": 6.8,
+  "t_win": 6.8,
+  "reason": "B h\u1ebft c\u1ea3i thi\u1ec7n sau khi A xong",
+  "wall": 43.1,
+  "events": [
+   [
+    1.62,
+    "B",
+    30
+   ],
+   [
+    3.54,
+    "B",
+    35
+   ],
+   [
+    5.51,
+    "B",
+    37
+   ],
+   [
+    7.1,
+    "B",
+    38
+   ],
+   [
+    7.9,
+    "A",
+    32
+   ]
+  ],
+  "log": [
+   [
+    1.28,
+    "[B] [Stage 0 block_tiling] floor k=30/42 (1.03s)"
+   ],
+   [
+    2.76,
+    "[A] [  0.0s] device: cuda (NVIDIA GeForce RTX 4060 Laptop GPU)"
+   ],
+   [
+    2.77,
+    "[A] [  0.0s] success model: start at n=36, then step by probability"
+   ],
+   [
+    2.77,
+    "[A] [  0.0s] ML predicted n=36 (r=0.857); probe n=9, then aim for 36"
+   ],
+   [
+    3.33,
+    "[B] [Stage 1 BLF] k=35/42 SUCCESS (3.07s)"
+   ],
+   [
+    5.11,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 3.3"
+   ],
+   [
+    5.11,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, ch\u01b0a c\u00f3 l\u1eddi gi\u1ea3i"
+   ],
+   [
+    5.35,
+    "[B] [Stage 1 BLF] k=37/42 SUCCESS (5.09s)"
+   ],
+   [
+    6.83,
+    "[B] [Stage 1 BLF] k=38/42 SUCCESS (6.57s)"
+   ],
+   [
+    7.79,
+    "[A] [  5.0s] block tiling: 32 sets, 32 after check (5.0s)"
+   ],
+   [
+    7.82,
+    "[A] [  5.1s] try n=39 (static (24 angles))"
+   ],
+   [
+    9.37,
+    "[A] [  6.6s] n=39: failed (6.6s)"
+   ],
+   [
+    9.37,
+    "[A] [  6.6s] try n=39 (area+contact)"
+   ],
+   [
+    10.29,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 6.8"
+   ],
+   [
+    10.29,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 7.8"
+   ],
+   [
+    10.7,
+    "[A] [  7.9s] n=39: failed (7.9s)"
+   ],
+   [
+    10.7,
+    "[A] [  7.9s] try n=39 (random)"
+   ],
+   [
+    11.82,
+    "[A] [  9.1s] n=39: failed (9.1s)"
+   ],
+   [
+    11.82,
+    "[A] [  9.1s] try n=39 (random)"
+   ],
+   [
+    13.34,
+    "[A] [ 10.6s] n=39: failed (10.6s)"
+   ],
+   [
+    13.35,
+    "[A] [ 10.6s] try n=39 (random)"
+   ],
+   [
+    14.72,
+    "[A] [ 12.0s] n=39: failed (12.0s)"
+   ],
+   [
+    14.72,
+    "[A] [ 12.0s] try n=39 (random)"
+   ],
+   [
+    15.5,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 6.8"
+   ],
+   [
+    15.5,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 7.8"
+   ],
+   [
+    15.96,
+    "[A] [ 13.2s] n=39: failed (13.2s)"
+   ],
+   [
+    15.96,
+    "[A] [ 13.2s] try n=39 (random)"
+   ],
+   [
+    17.35,
+    "[A] [ 14.6s] n=39: failed (14.6s)"
+   ],
+   [
+    17.35,
+    "[A] [ 14.6s] try n=39 (random)"
+   ],
+   [
+    18.57,
+    "[A] [ 15.8s] n=39: failed (15.8s)"
+   ],
+   [
+    18.57,
+    "[A] [ 15.8s] try n=39 (random)"
+   ],
+   [
+    19.98,
+    "[A] [ 17.2s] n=39: failed (17.2s)"
+   ],
+   [
+    19.98,
+    "[A] [ 17.2s] try n=39 (random)"
+   ],
+   [
+    20.7,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 6.8"
+   ],
+   [
+    20.7,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 7.8"
+   ],
+   [
+    21.21,
+    "[A] [ 18.5s] n=39: failed (18.5s)"
+   ],
+   [
+    21.21,
+    "[A] [ 18.5s] try n=39 (random)"
+   ],
+   [
+    22.53,
+    "[A] [ 19.8s] n=39: failed (19.8s)"
+   ],
+   [
+    22.53,
+    "[A] [ 19.8s] try n=39 (random)"
+   ],
+   [
+    23.94,
+    "[A] [ 21.2s] n=39: failed (21.2s)"
+   ],
+   [
+    23.94,
+    "[A] [ 21.2s] try n=39 (random)"
+   ],
+   [
+    25.17,
+    "[A] [ 22.4s] n=39: failed (22.4s)"
+   ],
+   [
+    25.17,
+    "[A] [ 22.4s] try n=39 (random)"
+   ],
+   [
+    25.91,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 6.8"
+   ],
+   [
+    25.91,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 7.8"
+   ],
+   [
+    26.62,
+    "[A] [ 23.9s] n=39: failed (23.9s)"
+   ],
+   [
+    26.62,
+    "[A] [ 23.9s] try n=39 (random)"
+   ],
+   [
+    28.07,
+    "[A] [ 25.3s] n=39: failed (25.3s)"
+   ],
+   [
+    28.07,
+    "[A] [ 25.3s] try n=39 (random)"
+   ],
+   [
+    29.35,
+    "[A] [ 26.6s] n=39: failed (26.6s)"
+   ],
+   [
+    29.35,
+    "[A] [ 26.6s] try n=39 (random)"
+   ],
+   [
+    30.74,
+    "[A] [ 28.0s] n=39: failed (28.0s)"
+   ],
+   [
+    30.74,
+    "[A] [ 28.0s] try n=39 (random)"
+   ],
+   [
+    31.11,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 6.8"
+   ],
+   [
+    31.11,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 7.8"
+   ],
+   [
+    32.04,
+    "[A] [ 29.3s] n=39: failed (29.3s)"
+   ],
+   [
+    32.04,
+    "[A] [ 29.3s] try n=39 (random)"
+   ],
+   [
+    33.7,
+    "[A] [ 30.9s] n=39: failed (30.9s)"
+   ],
+   [
+    33.7,
+    "[A] [ 30.9s] try n=39 (random)"
+   ],
+   [
+    35.29,
+    "[A] [ 32.5s] n=39: failed (32.5s)"
+   ],
+   [
+    35.3,
+    "[A] [ 32.5s] try n=39 (random)"
+   ],
+   [
+    36.32,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 6.8"
+   ],
+   [
+    36.32,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 7.8"
+   ],
+   [
+    36.61,
+    "[A] [ 33.9s] n=39: failed (33.9s)"
+   ],
+   [
+    36.61,
+    "[A] [ 33.9s] try n=39 (random)"
+   ],
+   [
+    37.86,
+    "[A] [ 35.1s] n=39: failed (35.1s)"
+   ],
+   [
+    37.86,
+    "[A] [ 35.1s] try n=39 (random)"
+   ],
+   [
+    39.15,
+    "[A] [ 36.4s] n=39: failed (36.4s)"
+   ],
+   [
+    39.15,
+    "[A] [ 36.4s] try n=39 (random)"
+   ],
+   [
+    40.3,
+    "[A] [ 37.5s] n=39: failed (37.5s)"
+   ],
+   [
+    40.3,
+    "[A] [ 37.5s] try n=39 (random)"
+   ],
+   [
+    41.53,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 6.8"
+   ],
+   [
+    41.53,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 7.8"
+   ],
+   [
+    41.63,
+    "[A] [ 38.9s] n=39: failed (38.9s)"
+   ],
+   [
+    41.63,
+    "[A] [ 38.9s] ceiling: n=39 failed 25 times with different configs"
+   ],
+   [
+    41.76,
+    "[A] {\"valid\": true, \"n\": 32, \"WA\": 2264033.1853760015, \"utilization\": 0.7484407571804442, \"errors\": [], \"n_max\": 42, \"A_set\": 210498.96295699995}"
+   ]
+  ]
+ },
+ "000953": {
+  "n_A": 8,
+  "n_B": 9,
+  "chosen": "B",
+  "time": 31.1,
+  "t_A": 8.0,
+  "t_B": 5.8,
+  "t_win": 5.8,
+  "reason": "B h\u1ebft c\u1ea3i thi\u1ec7n sau khi A xong",
+  "wall": 31.1,
+  "events": [
+   [
+    5.62,
+    "B",
+    9
+   ],
+   [
+    6.3,
+    "B",
+    9
+   ],
+   [
+    8.18,
+    "A",
+    8
+   ]
+  ],
+  "log": [
+   [
+    2.72,
+    "[A] [  0.0s] device: cuda (NVIDIA GeForce RTX 4060 Laptop GPU)"
+   ],
+   [
+    2.73,
+    "[A] [  0.0s] success model: start at n=9, then step by probability"
+   ],
+   [
+    2.73,
+    "[A] [  0.0s] ML predicted n=9 (r=0.842); probe n=3, then aim for 9"
+   ],
+   [
+    5.22,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, ch\u01b0a c\u00f3 l\u1eddi gi\u1ea3i"
+   ],
+   [
+    5.22,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, ch\u01b0a c\u00f3 l\u1eddi gi\u1ea3i"
+   ],
+   [
+    5.46,
+    "[B] [Stage 0 block_tiling] floor k=8/11 (5.22s)"
+   ],
+   [
+    5.83,
+    "[B] [Stage 1 BLF] k=9/11 SUCCESS (5.59s)"
+   ],
+   [
+    7.99,
+    "[A] [  5.3s] block tiling: 8 sets, 8 after check (5.3s)"
+   ],
+   [
+    8.0,
+    "[A] [  5.3s] try n=10 (static (24 angles))"
+   ],
+   [
+    9.09,
+    "[A] [  6.4s] n=10: failed (6.4s)"
+   ],
+   [
+    9.09,
+    "[A] [  6.4s] try n=10 (area+contact)"
+   ],
+   [
+    9.81,
+    "[A] [  7.1s] n=10: failed (7.1s)"
+   ],
+   [
+    9.82,
+    "[A] [  7.1s] try n=10 (random)"
+   ],
+   [
+    10.45,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 5.8"
+   ],
+   [
+    10.45,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 8.0"
+   ],
+   [
+    10.6,
+    "[A] [  7.9s] n=10: failed (7.9s)"
+   ],
+   [
+    10.6,
+    "[A] [  7.9s] try n=10 (random)"
+   ],
+   [
+    11.72,
+    "[A] [  9.0s] n=10: failed (9.0s)"
+   ],
+   [
+    11.73,
+    "[A] [  9.0s] try n=10 (random)"
+   ],
+   [
+    12.7,
+    "[A] [ 10.0s] n=10: failed (10.0s)"
+   ],
+   [
+    12.7,
+    "[A] [ 10.0s] try n=10 (random)"
+   ],
+   [
+    13.49,
+    "[A] [ 10.8s] n=10: failed (10.8s)"
+   ],
+   [
+    13.49,
+    "[A] [ 10.8s] try n=10 (random)"
+   ],
+   [
+    14.19,
+    "[A] [ 11.5s] n=10: failed (11.5s)"
+   ],
+   [
+    14.19,
+    "[A] [ 11.5s] try n=10 (random)"
+   ],
+   [
+    14.93,
+    "[A] [ 12.2s] n=10: failed (12.2s)"
+   ],
+   [
+    14.93,
+    "[A] [ 12.2s] try n=10 (random)"
+   ],
+   [
+    15.66,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 5.8"
+   ],
+   [
+    15.66,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 8.0"
+   ],
+   [
+    15.86,
+    "[A] [ 13.2s] n=10: failed (13.2s)"
+   ],
+   [
+    15.87,
+    "[A] [ 13.2s] try n=10 (random)"
+   ],
+   [
+    16.69,
+    "[A] [ 14.0s] n=10: failed (14.0s)"
+   ],
+   [
+    16.69,
+    "[A] [ 14.0s] try n=10 (random)"
+   ],
+   [
+    17.48,
+    "[A] [ 14.8s] n=10: failed (14.8s)"
+   ],
+   [
+    17.48,
+    "[A] [ 14.8s] try n=10 (random)"
+   ],
+   [
+    18.45,
+    "[A] [ 15.7s] n=10: failed (15.7s)"
+   ],
+   [
+    18.45,
+    "[A] [ 15.7s] try n=10 (random)"
+   ],
+   [
+    19.42,
+    "[A] [ 16.7s] n=10: failed (16.7s)"
+   ],
+   [
+    19.42,
+    "[A] [ 16.7s] try n=10 (random)"
+   ],
+   [
+    20.15,
+    "[A] [ 17.4s] n=10: failed (17.4s)"
+   ],
+   [
+    20.15,
+    "[A] [ 17.4s] try n=10 (random)"
+   ],
+   [
+    20.87,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 5.8"
+   ],
+   [
+    20.87,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 8.0"
+   ],
+   [
+    20.98,
+    "[A] [ 18.3s] n=10: failed (18.3s)"
+   ],
+   [
+    20.98,
+    "[A] [ 18.3s] try n=10 (random)"
+   ],
+   [
+    21.87,
+    "[A] [ 19.2s] n=10: failed (19.2s)"
+   ],
+   [
+    21.87,
+    "[A] [ 19.2s] try n=10 (random)"
+   ],
+   [
+    22.64,
+    "[A] [ 19.9s] n=10: failed (19.9s)"
+   ],
+   [
+    22.64,
+    "[A] [ 19.9s] try n=10 (random)"
+   ],
+   [
+    23.46,
+    "[A] [ 20.7s] n=10: failed (20.7s)"
+   ],
+   [
+    23.46,
+    "[A] [ 20.7s] try n=10 (random)"
+   ],
+   [
+    24.35,
+    "[A] [ 21.6s] n=10: failed (21.6s)"
+   ],
+   [
+    24.35,
+    "[A] [ 21.6s] try n=10 (random)"
+   ],
+   [
+    25.27,
+    "[A] [ 22.6s] n=10: failed (22.6s)"
+   ],
+   [
+    25.27,
+    "[A] [ 22.6s] try n=10 (random)"
+   ],
+   [
+    26.0,
+    "[A] [ 23.3s] n=10: failed (23.3s)"
+   ],
+   [
+    26.0,
+    "[A] [ 23.3s] try n=10 (random)"
+   ],
+   [
+    26.07,
+    "[B] B v\u00f9ng c\u1ea5m/CPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 5.8"
+   ],
+   [
+    26.07,
+    "[A] A Fourier/GPU: \u0111ang ch\u1ea1y, l\u1ea7n c\u1ea3i thi\u1ec7n cu\u1ed1i gi\u00e2y 8.0"
+   ],
+   [
+    26.87,
+    "[A] [ 24.2s] n=10: failed (24.2s)"
+   ],
+   [
+    26.87,
+    "[A] [ 24.2s] try n=10 (random)"
+   ],
+   [
+    27.7,
+    "[A] [ 25.0s] n=10: failed (25.0s)"
+   ],
+   [
+    27.7,
+    "[A] [ 25.0s] try n=10 (random)"
+   ],
+   [
+    28.56,
+    "[A] [ 25.9s] n=10: failed (25.9s)"
+   ],
+   [
+    28.56,
+    "[A] [ 25.9s] try n=10 (random)"
+   ],
+   [
+    29.63,
+    "[A] [ 26.9s] n=10: failed (26.9s)"
+   ],
+   [
+    29.63,
+    "[A] [ 26.9s] ceiling: n=10 failed 25 times with different configs"
+   ],
+   [
+    29.67,
+    "[A] {\"valid\": true, \"n\": 8, \"WA\": 2894246.451695999, \"utilization\": 0.6784170609226667, \"errors\": [], \"n_max\": 11, \"A_set\": 763219.1935380001}"
    ]
   ]
  }

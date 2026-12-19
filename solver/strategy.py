@@ -1,5 +1,5 @@
 """Orchestration: n ladder, random restarts, final check."""
-import os, sys
+import os, sys, time
 import numpy as np
 import nest
 
@@ -385,7 +385,14 @@ if __name__ == "__main__":
             tmp = a.out + ".tmp"
             with open(tmp, "w", encoding="utf8") as f:
                 f.write(text)
-            os.replace(tmp, a.out)
+            for i in range(100):     # Windows: tệp đích đang bị đọc thì replace báo PermissionError, thử lại
+                try:
+                    os.replace(tmp, a.out)
+                    break
+                except PermissionError:
+                    if i == 99:
+                        raise
+                    time.sleep(0.02)
             saved[0] = text
 
     # every improvement is written to --out immediately, not only at the end
