@@ -118,12 +118,12 @@ def test_ml_predictor_loaded() -> None:
     inst = load_instance(Path(__file__).resolve().parents[1] / "data" / "train" / "set_000000.json")
     pred = predict_initial_n(inst)
     assert pred is not None, "ml_models.json must load cleanly"
-    n_pred, r_hat, ok_model = pred
+    n_pred, r_hat, okB_model = pred
     assert 25 <= n_pred <= 32, f"Unexpected ML n_pred={n_pred} on set_000000"
     assert 0.65 <= r_hat <= 0.95
-    assert ok_model is not None
-    assert ok_model.prob_at(1) > 0.9
-    assert ok_model.prob_at(35) < 0.2
+    assert okB_model is not None
+    assert okB_model.prob_at(1) > 0.9
+    assert okB_model.prob_at(35) < 0.2
 
 
 def test_quadrant_isometry_and_1worker() -> None:

@@ -27,7 +27,7 @@
       "ok_acc": 0.9085
     }
   },
-  "n_model": {
+  "nB_model": {
     "features": [
       "L",
       "W",
@@ -122,7 +122,7 @@
     ],
     "intercept": 0.7671812991068345
   },
-  "ok_model": {
+  "okB_model": {
     "base_features": [
       "n_max",
       "set_frac",

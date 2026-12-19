@@ -1,0 +1,31 @@
+000000 {'n_A': 30, 'n_B': 30, 'chosen': 'B', 'time': 73.5, 't_A': 72.1, 't_B': 1.8, 't_win': 1.8, 'reason': 'cả hai đã xong', 'wall': 73.5}
+000025 {'n_A': 13, 'n_B': 13, 'chosen': 'B', 'time': 47.2, 't_A': 45.8, 't_B': 6.1, 't_win': 6.1, 'reason': 'B hết cải thiện sau khi A xong', 'wall': 47.2}
+000075 {'n_A': 29, 'n_B': 28, 'chosen': 'A', 'time': 84.0, 't_A': 82.6, 't_B': 4.5, 't_win': 82.6, 'reason': 'cả hai đã xong', 'wall': 84.0}
+000100 {'n_A': 16, 'n_B': 16, 'chosen': 'B', 'time': 99.5, 't_A': 98.2, 't_B': 7.5, 't_win': 7.5, 'reason': 'cả hai đã xong', 'wall': 99.5}
+000175 {'n_A': 15, 'n_B': 15, 'chosen': 'B', 'time': 102.4, 't_A': 100.9, 't_B': 7.6, 't_win': 7.6, 'reason': 'cả hai đã xong', 'wall': 102.4}
+000200 {'n_A': 20, 'n_B': 19, 'chosen': 'A', 'time': 68.7, 't_A': 67.5, 't_B': 5.0, 't_win': 67.5, 'reason': 'cả hai đã xong', 'wall': 68.7}
+000225 {'n_A': 9, 'n_B': 9, 'chosen': 'B', 'time': 56.1, 't_A': 53.9, 't_B': 10.8, 't_win': 10.8, 'reason': 'cả hai đã xong', 'wall': 56.1}
+000275 {'n_A': 13, 'n_B': 13, 'chosen': 'B', 'time': 76.6, 't_A': 74.9, 't_B': 5.0, 't_win': 5.0, 'reason': 'cả hai đã xong', 'wall': 76.6}
+000300 {'n_A': 18, 'n_B': 18, 'chosen': 'B', 'time': 84.1, 't_A': 82.7, 't_B': 10.8, 't_win': 10.8, 'reason': 'cả hai đã xong', 'wall': 84.1}
+000400 {'n_A': 31, 'n_B': 31, 'chosen': 'B', 'time': 82.8, 't_A': 81.5, 't_B': 3.6, 't_win': 3.6, 'reason': 'cả hai đã xong', 'wall': 82.8}
+000450 {'n_A': 30, 'n_B': 29, 'chosen': 'A', 'time': 114.9, 't_A': 113.4, 't_B': 8.8, 't_win': 113.4, 'reason': 'cả hai đã xong', 'wall': 114.9}
+000475 {'n_A': 31, 'n_B': 31, 'chosen': 'B', 'time': 114.1, 't_A': 112.8, 't_B': 13.7, 't_win': 13.7, 'reason': 'cả hai đã xong', 'wall': 114.1}
+000525 {'n_A': 12, 'n_B': 12, 'chosen': 'B', 'time': 49.5, 't_A': 48.3, 't_B': 4.8, 't_win': 4.8, 'reason': 'cả hai đã xong', 'wall': 49.5}
+000550 {'n_A': 9, 'n_B': 9, 'chosen': 'B', 'time': 45.6, 't_A': 44.2, 't_B': 5.9, 't_win': 5.9, 'reason': 'B hết cải thiện sau khi A xong', 'wall': 45.6}
+000575 {'n_A': 29, 'n_B': 29, 'chosen': 'B', 'time': 91.6, 't_A': 90.0, 't_B': 6.0, 't_win': 6.0, 'reason': 'cả hai đã xong', 'wall': 91.6}
+000600 {'n_A': 31, 'n_B': 32, 'chosen': 'B', 'time': 48.0, 't_A': 46.6, 't_B': 6.2, 't_win': 6.2, 'reason': 'cả hai đã xong', 'wall': 48.0}
+000625 {'n_A': 23, 'n_B': 23, 'chosen': 'B', 'time': 74.1, 't_A': 72.5, 't_B': 6.8, 't_win': 6.8, 'reason': 'cả hai đã xong', 'wall': 74.1}
+000650 {'n_A': 16, 'n_B': 16, 'chosen': 'B', 'time': 70.6, 't_A': 67.0, 't_B': 34.8, 't_win': 34.8, 'reason': 'B hết cải thiện sau khi A xong', 'wall': 70.6}
+000700 {'n_A': 28, 'n_B': 29, 'chosen': 'B', 'time': 54.0, 't_A': 52.8, 't_B': 7.3, 't_win': 7.3, 'reason': 'cả hai đã xong', 'wall': 54.0}
+000750 {'n_A': 9, 'n_B': 8, 'chosen': 'A', 'time': 57.1, 't_A': 56.0, 't_B': 8.7, 't_win': 56.0, 'reason': 'cả hai đã xong', 'wall': 57.1}
+000775 {'n_A': 17, 'n_B': 17, 'chosen': 'B', 'time': 49.2, 't_A': 46.3, 't_B': 24.1, 't_win': 24.1, 'reason': 'B hết cải thiện sau khi A xong', 'wall': 49.2}
+000825 {'n_A': 12, 'n_B': 12, 'chosen': 'B', 'time': 50.1, 't_A': 48.5, 't_B': 16.3, 't_win': 16.3, 'reason': 'B hết cải thiện sau khi A xong', 'wall': 50.1}
+000850 {'n_A': 14, 'n_B': 14, 'chosen': 'B', 'time': 54.8, 't_A': 53.4, 't_B': 11.4, 't_win': 11.4, 'reason': 'cả hai đã xong', 'wall': 54.8}
+000875 {'n_A': 16, 'n_B': 16, 'chosen': 'B', 'time': 71.2, 't_A': 69.9, 't_B': 5.9, 't_win': 5.9, 'reason': 'cả hai đã xong', 'wall': 71.2}
+000900 {'n_A': 17, 'n_B': 16, 'chosen': 'A', 'time': 114.5, 't_A': 113.1, 't_B': 5.9, 't_win': 113.1, 'reason': 'cả hai đã xong', 'wall': 114.5}
+000950 {'n_A': 23, 'n_B': 23, 'chosen': 'B', 'time': 68.4, 't_A': 67.1, 't_B': 5.3, 't_win': 5.3, 'reason': 'cả hai đã xong', 'wall': 68.4}
+000975 {'n_A': 12, 'n_B': 11, 'chosen': 'A', 'time': 46.4, 't_A': 45.1, 't_B': 6.0, 't_win': 45.1, 'reason': 'B hết cải thiện sau khi A xong', 'wall': 46.4}
+000186 {'n_A': 12, 'n_B': 12, 'chosen': 'B', 'time': 64.8, 't_A': 63.4, 't_B': 9.4, 't_win': 9.4, 'reason': 'cả hai đã xong', 'wall': 64.8}
+000496 {'n_A': 17, 'n_B': 17, 'chosen': 'B', 'time': 83.2, 't_A': 82.1, 't_B': 3.8, 't_win': 3.8, 'reason': 'cả hai đã xong', 'wall': 83.2}
+000767 {'n_A': 34, 'n_B': 34, 'chosen': 'B', 'time': 64.8, 't_A': 63.6, 't_B': 4.7, 't_win': 4.7, 'reason': 'cả hai đã xong', 'wall': 64.8}
+DONE

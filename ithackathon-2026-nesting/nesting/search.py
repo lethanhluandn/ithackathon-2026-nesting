@@ -513,7 +513,7 @@ def _solve_with_cpp(
         feat_dict = extract_features(instance)
         ml_res = predict_initial_n(instance, feat_dict=feat_dict)
         n_ml = ml_res[0] if ml_res is not None else None
-        ok_model = ml_res[2] if ml_res is not None else None
+        okB_model = ml_res[2] if ml_res is not None else None
 
         n_emp: int | None = None
         L_mm = float(instance["L"])
@@ -930,7 +930,7 @@ def _solve_with_cpp(
             if early_stop and best_k > 0 and time_limit >= 25.0:
                 elapsed_t = time.perf_counter() - target_start_t
                 if waves_at_target >= 4 and elapsed_t >= min(18.0, 0.30 * time_limit):
-                    p_ok = ok_model.prob_at(target_k) if ok_model is not None else 0.5
+                    p_ok = okB_model.prob_at(target_k) if okB_model is not None else 0.5
                     if min_ext_ratio > 1.06 and min_unp_frac > 0.03 and p_ok < 0.08:
                         if verbose:
                             print(

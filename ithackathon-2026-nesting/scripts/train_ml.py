@@ -1,4 +1,4 @@
-"""Offline held-out label collector & trainer for Ridge n_model and Logistic ok_model."""
+"""Offline held-out label collector & trainer for Ridge nB_model and Logistic okB_model."""
 
 from __future__ import annotations
 
@@ -74,7 +74,7 @@ def _train_and_eval(records: list[dict[str, Any]], out_path: Path) -> dict[str, 
     y_n = np.array([float(r["n"]) for r in records], dtype=np.float64)
     y_r = y_n / n_max
 
-    # 5-fold CV for Ridge n_model
+    # 5-fold CV for Ridge nB_model
     rng = np.random.default_rng(123)
     perm = rng.permutation(n_rec)
     folds = np.array_split(perm, 5)
@@ -93,9 +93,9 @@ def _train_and_eval(records: list[dict[str, Any]], out_path: Path) -> dict[str, 
     within1_rate = float(np.mean(np.abs(preds_n - y_n) <= 1))
     over_rate = float(np.mean(preds_n > y_n))
 
-    n_model = fit_ridge(X, y_r, alpha=12.0)
+    nB_model = fit_ridge(X, y_r, alpha=12.0)
 
-    # Build monotonic attempt samples for ok_model (every feasible 1..best_n -> 1, plus recorded attempts)
+    # Build monotonic attempt samples for okB_model (every feasible 1..best_n -> 1, plus recorded attempts)
     att_X = []
     att_y = []
     att_groups = []
@@ -124,7 +124,7 @@ def _train_and_eval(records: list[dict[str, Any]], out_path: Path) -> dict[str, 
     ya = np.asarray(att_y, dtype=np.float64)
     ga = np.asarray(att_groups, dtype=np.int64)
 
-    # 5-fold CV by instance group for ok_model
+    # 5-fold CV by instance group for okB_model
     cv_probs = np.zeros(len(ya), dtype=np.float64)
     for test_idx in folds:
         test_g = {records[i]["idx"] for i in test_idx}
@@ -157,9 +157,11 @@ def _train_and_eval(records: list[dict[str, Any]], out_path: Path) -> dict[str, 
             "n_train": int(len(tr_idx)),
             "n_test": int(len(te_idx)),
             "n_mae": round(float(np.mean(np.abs(p_te - y_n[te_idx]))), 4),
+            "n_exact": round(float(np.mean(p_te == y_n[te_idx])), 4),
             "n_within1": round(float(np.mean(np.abs(p_te - y_n[te_idx]) <= 1)), 4),
             "n_over": round(float(np.mean(p_te > y_n[te_idx])), 4),
             "ok_acc": round(float(np.mean((p_ok >= 0.5) == (ya[is_te_a] >= 0.5))), 4),
+            "ok_logloss": round(float(-np.mean(ya[is_te_a] * np.log(np.clip(p_ok, 1e-6, 1 - 1e-6)) + (1.0 - ya[is_te_a]) * np.log(1.0 - np.clip(p_ok, 1e-6, 1 - 1e-6)))), 4),
         }
 
     # OOD Regime-Shift CV: (1) High-UB top 20% n_max; (2) Most concave bottom 20% rect_fill_w
@@ -171,7 +173,7 @@ def _train_and_eval(records: list[dict[str, Any]], out_path: Path) -> dict[str, 
         "concave_ood": _eval_ood_split(rf_vals <= rf_cut),
     }
 
-    ok_model = fit_logistic(Xa, ya, l2=5.0)
+    okB_model = fit_logistic(Xa, ya, l2=5.0)
     payload = {
         "n_train": n_rec,
         "n_attempts": len(ya),
@@ -184,8 +186,8 @@ def _train_and_eval(records: list[dict[str, Any]], out_path: Path) -> dict[str, 
             "ok_logloss": ok_logloss,
         },
         "ood_cv": ood_cv,
-        "n_model": n_model,
-        "ok_model": ok_model,
+        "nB_model": nB_model,
+        "okB_model": okB_model,
     }
     out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     return {"cv": payload["cv"], "ood_cv": ood_cv}
