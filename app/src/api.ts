@@ -22,9 +22,8 @@ export const api = {
   health: () => request<{ ok: boolean }>("/api/health"),
   test: (idx: number) => request<{ instance: Instance; info: InstanceInfo }>(`/api/tests/${idx}`),
   info: (inst: Instance) => request<InstanceInfo>("/api/instance/info", inst),
-  // time_limit = Infinity -> sent as null = unlimited (JSON has no Infinity)
   solve: (instance: Instance, time_limit: number) =>
-    request<{ job_id: string }>("/api/solve", { instance, time_limit: Number.isFinite(time_limit) ? time_limit : null }),
+    request<{ job_id: string }>("/api/solve", { instance, time_limit }),
   stop: (job: string) => request<{ ok: boolean }>(`/api/jobs/${job}/stop`, {}),
   check: (instance: Instance, output: Output) => request<CheckResult>("/api/check", { instance, output }),
   save: (path: string, output: Output) => request<{ ok: boolean; path: string }>("/api/save", { path, output }),

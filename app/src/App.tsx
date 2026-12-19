@@ -208,7 +208,7 @@ export default function App() {
       {ready !== "ok" && (
         <div className="boot">
           {ready === "wait" ? "Starting backend…"
-            : "Cannot connect to backend (http://127.0.0.1:8765). Please run run_backend.bat."}
+            : "Cannot connect to backend (http://127.0.0.1:8765). Run: python -m uvicorn backend.app:app --port 8765"}
         </div>
       )}
       <StatsBar nText={nText} result={result} time={time ?? elapsed} methods={methods} />
@@ -245,7 +245,7 @@ export default function App() {
             </div>
           ) : (
           <div className="lanes">
-            <Lane title="A · Lưới Fourier (card đồ họa)" st={st?.A} t={st?.t} running={job !== null} n={methods?.A} other={methods?.B} win={chosen === "A"}>
+            <Lane title="A · Lưới Fourier (card đồ họa, chỉ thử các mốc cao hơn B)" st={st?.A} t={st?.t} running={job !== null} n={methods?.A} other={methods?.B} win={chosen === "A"}>
               <LayoutCanvas ref={canvas} inst={inst} shapes={shapesA} showSets={showSets} selectedSet={selectedSet}
                 colorBySet={colorBySet} grid={grid} onPick={setSelectedSet} />
             </Lane>

@@ -53,7 +53,7 @@ SAFE_CHECK = 1e-4      # safety margin for the final self-check (checker allows 
 # Measured on 20 bench instances (docs/stop_fails_20de.md): 7 gained one set after the 8th failure,
 # all of them within 40 failures. More sets beat run time; equal n is decided by run time.
 # Set STOP_FAILS=1000000000 to keep retrying until the time limit.
-STOP_FAILS = int(os.environ.get('STOP_FAILS', 40))
+STOP_FAILS = int(os.environ.get('STOP_FAILS', 25))
 # First target = n_model guess minus this. Offline replay of the decision loop on 257 labelled instances
 # (ml/pair_benchmark.py): 0 needs ~1.4 attempts at full size to reach the final n, 1 needs ~2.0.
 FIRST_BACKOFF = int(os.environ.get('FIRST_BACKOFF', 0))
@@ -166,14 +166,17 @@ def block_tiling(inp, store, log=None):
     return best[1], best[0]
 
 
-def run_single(inp, time_limit=100.0, cb=None, log=None, margin=3.0, seed=0, mode="step"):
+def run_single(inp, time_limit=100.0, cb=None, log=None, margin=3.0, seed=0, mode="step", floor=None):
     """Anytime: always returns the best valid solution found (empty if not even 1 set fits).
     mode="ladder": climb from a low (safe) n, bisect between the last OK n and a failed n, random restarts.
     mode="step": start near the ML guess; after OK climb +4 (capped by the time left),
     after a failure drop 4, then bisect once the answer is bracketed within 4.
     If ml/ok_model.json exists (ml/train_ok.py), mode="step" instead lets the success classifier pick
     every target: start at the largest n with P(OK) >= START_CONF, then the largest n with
-    P(OK | lo OK, hi failed) >= STEP_CONF, so the step size follows the model's confidence."""
+    P(OK | lo OK, hi failed) >= STEP_CONF, so the step size follows the model's confidence.
+
+    floor(): number of sets already reached by the other solver (hybrid.py). Targets <= floor cannot win,
+    so the search only tries floor+1 and above."""
     import time
     t0 = time.time()
     log = log or (lambda m: None)
@@ -245,6 +248,13 @@ def run_single(inp, time_limit=100.0, cb=None, log=None, margin=3.0, seed=0, mod
             return int(n_ok * (left / max(dt, 1e-3)) ** (1 / 1.2))   # cost grows a bit faster than n
 
         while not nest.expired():
+            other = floor() if floor else 0
+            if other >= n_max:
+                break
+            if n_try <= other:                  # the other solver already has this many: aim above it
+                n_try = other + 1
+                if hi <= other:
+                    hi = n_max + 1              # failures at or below the floor no longer bound the search
             kf = fails_at.get(n_try, 0)
             cfg = queue[kf] if kf < len(queue) else {**nest.DEFAULT_CFG, **jitter_cfg(rng)}
             types, ang = _types_cache(inp, cfg, store)
@@ -279,7 +289,8 @@ def run_single(inp, time_limit=100.0, cb=None, log=None, margin=3.0, seed=0, mod
                     break
                 log(f"n={target}: failed ({time.time()-t0:.1f}s)")
                 fails_at[target] = fails_at.get(target, 0) + 1
-                if best["n"] == 0:
+                other = floor() if floor else 0
+                if best["n"] == 0 and other == 0:
                     if mode == "step" and okm is not None:      # nothing valid yet: ok_model picks the step down
                         n_try = max(1, min(target - 1, okm.next_n(0, target, STEP_CONF)))
                     elif mode == "step":      # drop 4 steps (1 near the bottom)
@@ -290,14 +301,18 @@ def run_single(inp, time_limit=100.0, cb=None, log=None, margin=3.0, seed=0, mod
                         break
                     continue
                 hi = min(hi, target)
-                if target == best["n"] + 1 and fails_at[target] >= STOP_FAILS:
+                if target == max(best["n"], other) + 1 and fails_at[target] >= STOP_FAILS:
                     why = f"ceiling: n={target} failed {fails_at[target]} times with different configs"
                     log(why)
                     break
             if best["n"] >= n_max:
                 break
             # choose the next target
-            lo = best["n"]
+            lo = max(best["n"], floor() if floor else 0)
+            if lo >= n_max:
+                break
+            if hi <= lo:
+                hi = n_max + 1
             if lo < first < hi:
                 n_try = first
             elif okm is not None and hi > lo + 1:
@@ -333,9 +348,9 @@ def run_single(inp, time_limit=100.0, cb=None, log=None, margin=3.0, seed=0, mod
     return best, why
 
 
-def run(inp, time_limit=100.0, cb=None, log=None, margin=3.0, mode="step", seed=0):
+def run(inp, time_limit=100.0, cb=None, log=None, margin=3.0, mode="step", seed=0, floor=None):
     """Main entry point: returns (best, why); best = {"n", "out"}."""
-    return run_single(inp, time_limit, cb, log, margin, seed=seed, mode=mode)
+    return run_single(inp, time_limit, cb, log, margin, seed=seed, mode=mode, floor=floor)
 
 
 if __name__ == "__main__":
@@ -348,20 +363,33 @@ if __name__ == "__main__":
     ap.add_argument("--out", help="write the solution to this JSON file")
     ap.add_argument("--mode", choices=["step", "ladder"], default="step", help="how to choose the next n")
     ap.add_argument("--seed", type=int, default=0, help="random seed (default 0 = previous behaviour)")
+    ap.add_argument("--floor", help="file holding the number of sets the other solver has reached (hybrid.py)")
     a = ap.parse_args()
+
+    def read_floor():
+        try:
+            with open(a.floor, encoding="utf8") as f:
+                return int(f.read())
+        except (TypeError, OSError, ValueError):     # no --floor, not written yet, or half-written
+            return 0
+
     inp = json.load(open(a.input, encoding="utf8"))
     t = time.time()
 
+    saved = [None]
+
     def save(out):
         """atomic write: a crash or a kill at the time limit never leaves a half-written file"""
-        if a.out:
+        text = json.dumps(out)
+        if a.out and text != saved[0]:     # không ghi lại lời giải y hệt: hybrid.py lấy giờ sửa tệp làm giờ tìm ra
             tmp = a.out + ".tmp"
             with open(tmp, "w", encoding="utf8") as f:
-                json.dump(out, f)
+                f.write(text)
             os.replace(tmp, a.out)
+            saved[0] = text
 
     # every improvement is written to --out immediately, not only at the end
-    best, _ = run(inp, a.tl, cb=lambda b: save(b["out"]), mode=a.mode, seed=a.seed,
+    best, _ = run(inp, a.tl, cb=lambda b: save(b["out"]), mode=a.mode, seed=a.seed, floor=read_floor,
                   log=lambda m: print(f"[{time.time()-t:5.1f}s] {m}", flush=True))
     print(json.dumps(checker.check(inp, best["out"])))
     save(best["out"])

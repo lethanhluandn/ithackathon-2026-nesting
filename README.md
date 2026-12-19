@@ -133,7 +133,7 @@ Những lần sau chỉ cần chạy Bước 5 (trong thư mục `hkt-2026`).
 
 1. **Input**: nhập số thứ tự đề (0–999) rồi bấm **Load**, hoặc bấm **Open input JSON…** (`Ctrl+O`) để mở file đề của bạn.
 2. **Solve**: chỉnh giới hạn thời gian (10–120 s; khi thi dùng 120 s) rồi bấm **Solve** (`Ctrl+Enter`). **Stop** dừng sớm và giữ lời giải tốt nhất đã tìm được.
-   - Kéo thanh thời gian **hết cỡ sang phải** (qua mốc 120 s) để chọn **∞ (không giới hạn)**. Solver sẽ chạy tới khi đạt n_max (giới hạn theo diện tích, hiếm khi đạt) hoặc khi bạn bấm **Stop**. Nếu đã kẹt ở n bộ, nó sẽ thử n+1 với cấu hình ngẫu nhiên mãi, nên thường phải tự bấm **Stop**.
+   - Thanh thời gian chọn từ 10 đến 120 giây (đề cho tối đa 120 giây mỗi đề).
 3. **Output**: bấm **Save output.json…** (`Ctrl+S`) để lưu, hoặc **Open another output & check…** để chấm một file output có sẵn.
 
 ### Tùy chọn: app desktop
@@ -146,3 +146,10 @@ npm run dev
 ```
 
 App desktop tự khởi động backend và tắt backend khi đóng cửa sổ.
+
+## Khai báo mã có sẵn và công cụ AI (Thể lệ Điều 9, 10)
+
+- **Mã có sẵn:** toàn bộ mã trong kho này do nhóm JoinForFood viết trước Vòng Chung kết: phương pháp A (`solver/`, `ml/`), phương pháp B (`ithackathon-2026-nesting/`), khâu điều phối (`hybrid.py`), backend (`backend/`) và giao diện (`app/`). Phần này không tính điểm sáng tạo, kỹ thuật.
+- **Công cụ AI:** Claude Code và Gemini hỗ trợ viết/sửa mã và soạn bản nháp tài liệu. Nhóm đã chạy lại, kiểm tra và chịu trách nhiệm.
+- **Thư viện và giấy phép:** NumPy, PyTorch, Shapely, scikit-learn, Uvicorn, Pydantic (BSD-3-Clause); OpenCV (Apache-2.0); Pillow (MIT-CMU); FastAPI, pyclipper, React, Vite, ziglang (MIT); Clipper 1 (BSL-1.0); TypeScript (Apache-2.0); Tauri (MIT hoặc Apache-2.0).
+- **Dữ liệu:** đề công khai của ban tổ chức (không kèm trong kho), nhãn do chương trình tự gán và đề tổng hợp.

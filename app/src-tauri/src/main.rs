@@ -31,7 +31,7 @@ fn backend_running() -> bool {
 
 fn spawn_backend() -> Option<Child> {
     if backend_running() {
-        return None; // backend already running (e.g. started manually via run_backend.bat)
+        return None; // backend already running (e.g. started manually)
     }
     let python = std::env::var("NEST_PYTHON").unwrap_or_else(|_| "python".into());
     let mut cmd = Command::new(python);

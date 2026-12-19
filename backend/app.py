@@ -13,7 +13,7 @@ API
   POST /api/check                   score {instance, output} with the checker
   POST /api/save                    ghi {path, output} ra file JSON
 """
-import asyncio, json, math, os, queue, shutil, sys, tempfile, threading, time, uuid
+import asyncio, json, os, queue, shutil, sys, tempfile, threading, time, uuid
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -76,7 +76,7 @@ def instance_info(inst: dict):
 # ---------------------------------------------------------------- solve
 class SolveReq(BaseModel):
     instance: dict
-    time_limit: Optional[float] = 100.0   # None = unlimited (runs until n_max or Stop)
+    time_limit: Optional[float] = 120.0   # giây, tối đa 120 theo đề
 
 
 JOBS = {}                       # job_id -> {"q": Queue, "thread": Thread}
@@ -128,14 +128,13 @@ def _solve_thread(job_id, req):
                 return n
 
             log = lambda m: q.put({"type": "log", "msg": f"[{time.time()-t0:5.1f}s] {m}"})
-            tl = req.time_limit if math.isfinite(req.time_limit) else 3600.0
-            info = hybrid.run(inp_path, out_path, tl, workers=4, seed=1, use_a=True, raw_ids=True,
+            info = hybrid.run(inp_path, out_path, req.time_limit, workers=4, seed=0, use_a=True, raw_ids=True,
                               on_progress=on_progress, log=log, cancel=cancel,
                               on_status=lambda st: q.put({"type": "status", **st}))
             out = json.load(open(out_path, encoding="utf8")) if os.path.exists(out_path) else {"placements": []}
             res = checker.check(req.instance, out)
             why = (f"{'Fourier (GPU)' if info['chosen']=='A' else 'Vùng cấm (CPU)'} thắng: "
-                   f"A={info['n_A']} bộ, B={info['n_B']} bộ · {info['reason']}")
+                   f"A={info['n_A']} bộ, B={info['n_B']} bộ · lời giải có ở giây {info['t_win']} · {info['reason']}")
             q.put({"type": "done", "output": out, "result": res, "time": time.time() - t0, "why": why, "hybrid": info})
         except Exception as e:  # noqa
             q.put({"type": "error", "msg": repr(e)})
@@ -148,10 +147,7 @@ def solve(req: SolveReq):
     validate_instance(req.instance)
     if SOLVE_LOCK.locked():
         raise HTTPException(409, "A solve is already running; stop it or wait for it to finish")
-    if req.time_limit is None or req.time_limit <= 0:
-        req.time_limit = float("inf")
-    else:
-        req.time_limit = max(5.0, min(120.0, req.time_limit))
+    req.time_limit = max(5.0, min(120.0, req.time_limit or 120.0))
     job_id = uuid.uuid4().hex[:12]
     JOBS[job_id] = {"q": queue.Queue(), "cancel": threading.Event()}
     th = threading.Thread(target=_solve_thread, args=(job_id, req), daemon=True)

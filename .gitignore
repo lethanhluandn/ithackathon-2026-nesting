@@ -34,3 +34,8 @@ Thumbs.db
 # packaged data exports (large)
 export/*.zip
 writedocs/
+# Ho so ca nhan va tai lieu cua ben thu ba: giu tren may, khong dua len kho cong khai
+docs/proposalAB.pdf
+ref/
+01 - *.doc
+export/autosave/

@@ -59,7 +59,7 @@ interface SolveProps {
   running: boolean; done: boolean; log: string[]; onSolve: () => void; onStop: () => void;
 }
 
-const TL_MAX = 120;   // last finite notch; one step past it = unlimited (Infinity)
+const TL_MAX = 120;   // đề cho tối đa 120 giây mỗi đề
 
 export function SolvePanel(p: SolveProps) {
   const logRef = useRef<HTMLPreElement>(null);
@@ -67,12 +67,9 @@ export function SolvePanel(p: SolveProps) {
   return (
     <section className="grow">
       <h2>2 · Solve</h2>
-      <label className="col">Time limit: <b>{Number.isFinite(p.timeLimit) ? `${p.timeLimit} s` : "∞ (không giới hạn)"}</b>
-        <input type="range" min={10} max={TL_MAX + 1}
-          value={Number.isFinite(p.timeLimit) ? p.timeLimit : TL_MAX + 1}
-          onChange={(e) => { const v = +e.target.value; p.setTimeLimit(v > TL_MAX ? Infinity : v); }} />
+      <label className="col">Time limit: <b>{p.timeLimit} s</b>
+        <input type="range" min={10} max={TL_MAX} value={p.timeLimit} onChange={(e) => p.setTimeLimit(+e.target.value)} />
       </label>
-      {!Number.isFinite(p.timeLimit) && <p style={{ margin: 0, fontSize: "0.85em", opacity: 0.7 }}>Chạy tới khi đạt n_max hoặc bấm Stop.</p>}
       <div className="row">
         <button className="primary" disabled={p.running} onClick={p.onSolve}>▶ Solve <kbd>Ctrl+↵</kbd></button>
         <button disabled={!p.running} onClick={p.onStop}>■ Stop</button>

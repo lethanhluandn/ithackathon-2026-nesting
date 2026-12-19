@@ -6,9 +6,11 @@ Dùng như thư viện (backend/app.py gọi `run`) hoặc dòng lệnh:
     python hybrid.py ITHackathon/train/set_000011.json out.json --time 120 --workers 4
 
 Luật dừng:
-  1. B xong trước: chỉ chờ A khi A còn cải thiện (im lặng quá max(0,25 T, giây cải thiện cuối của A) thì dừng A).
+  1. A chạy đến khi một mốc xếp hỏng 25 lần (STOP_FAILS) hoặc hết giờ.
   2. A xong trước: chỉ chờ B khi B còn cải thiện (im lặng quá max(0,1 T, giây cải thiện cuối của B) thì dừng B).
   3. Người dùng bấm dừng hoặc hết thời gian thì dừng cả hai.
+  4. Một bên đạt n_max (cận trên theo diện tích) thì dừng cả hai.
+B báo số bộ đã đạt cho A: A bỏ qua các mốc không thắng được và chỉ thử từ n_B + 1 (tắt bằng A_FLOOR=0).
 Luật chọn: nhiều bộ hơn thì thắng; bằng bộ thì bên có lời giải xuất hiện sớm hơn; bằng cả hai thì B.
 """
 import argparse, json, math, os, shutil, subprocess, sys, tempfile, threading, time
@@ -29,6 +31,9 @@ def _find_b_python():
 B_PY = _find_b_python()
 STOP2_FLOOR = float(os.environ.get("ABSTOP_FLOOR", "0.1"))
 A_STALL_STOP = os.environ.get("A_STALL_STOP", "0") == "1"
+SHARE_FLOOR = os.environ.get("A_FLOOR", "1") == "1"
+# Số lần A được hỏng ở cùng một mốc trước khi dừng.
+A_STOP_FAILS = os.environ.get("STOP_FAILS", "25")
 NO_WINDOW = 0x08000000 if os.name == "nt" else 0     # CREATE_NO_WINDOW: không bật cửa sổ console khi chạy từ ứng dụng
 
 
@@ -40,6 +45,21 @@ def _kill_tree(p):
         subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True, creationflags=NO_WINDOW)
     else:
         p.kill()
+
+
+def area_bound(inp_path):
+    """n_max = floor(diện tích vải / diện tích một bộ)."""
+    with open(inp_path, encoding="utf-8") as fh:
+        d = json.load(fh)
+    area = 0.0
+    for p in d["pieces"]:
+        if "radius" in p:
+            a = math.pi * p["radius"] ** 2
+        else:
+            v = p["vertices"]
+            a = abs(sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(v, v[1:] + v[:1]))) / 2
+        area += p["quantity"] * a
+    return int(d["L"] * d["W"] // area)
 
 
 def check_n(inp_path, out_path):
@@ -66,7 +86,7 @@ def _pump(stream, tag, log):
         pass
 
 
-def run(inp_path, out_path, time_limit=120.0, workers=4, seed=0, use_a=True, raw_ids=False, n_max=None,
+def run(inp_path, out_path, time_limit=120.0, workers=4, seed=0, use_a=True, raw_ids=True, n_max=None,
         on_progress=None, log=None, cancel=None, on_status=None):
     """Chạy A và B song song, ghi lời giải thắng vào out_path, trả về dict kết quả.
 
@@ -78,8 +98,11 @@ def run(inp_path, out_path, time_limit=120.0, workers=4, seed=0, use_a=True, raw
     cancel = cancel or threading.Event()
     if not math.isfinite(time_limit):
         time_limit = 3600.0
+    if n_max is None:
+        n_max = area_bound(inp_path)
     tmp = tempfile.mkdtemp(prefix="hybrid_")
     f = {"A": os.path.join(tmp, "A.json"), "B": os.path.join(tmp, "B.json")}
+    floor_file = os.path.join(tmp, "floor_B.txt")
     hard = time_limit - 4.0
     t0 = time.time()
     procs = {}
@@ -93,7 +116,9 @@ def run(inp_path, out_path, time_limit=120.0, workers=4, seed=0, use_a=True, raw
     procs["B"] = subprocess.Popen(cmd_b, cwd=B_DIR, **popen)
     if use_a:
         procs["A"] = subprocess.Popen([sys.executable, "-u", STRATEGY, inp_path, "--tl", str(max(10.0, hard)),
-                                       "--out", f["A"], "--seed", str(seed)], cwd=ROOT, **popen)
+                                       "--out", f["A"], "--seed", str(seed)]
+                                      + (["--floor", floor_file] if SHARE_FLOOR else []), cwd=ROOT,
+                                      **dict(popen, env=dict(env, STOP_FAILS=A_STOP_FAILS)))
     for k, p in procs.items():
         threading.Thread(target=_pump, args=(p.stdout, k, log), daemon=True).start()
 
@@ -111,8 +136,12 @@ def run(inp_path, out_path, time_limit=120.0, workers=4, seed=0, use_a=True, raw
                 if last[k] is None or m != last[k][0]:
                     last[k] = (m, max(0.0, m - t0))      # giây theo giờ sửa tệp, không theo nhịp kiểm tra
                     n = on_progress(k, f[k], time.time() - t0)
-                    if isinstance(n, int):
-                        n_by[k] = max(n_by[k], n)
+                    if not isinstance(n, int):             # dòng lệnh không có on_progress: tự chấm
+                        n = check_n(inp_path, f[k])
+                    if k == "B" and n > n_by[k]:
+                        with open(floor_file, "w", encoding="utf-8") as fh:
+                            fh.write(str(n))
+                    n_by[k] = max(n_by[k], n)
 
     while True:
         now = time.time() - t0
@@ -131,6 +160,8 @@ def run(inp_path, out_path, time_limit=120.0, workers=4, seed=0, use_a=True, raw
                 log(f"[{k}] {names[k]}: {st}, {li}")
         if cancel.is_set():
             reason = "người dùng dừng"; break
+        if max(n_by.values()) >= n_max:
+            reason = "đạt n_max"; break
         if not alive:
             reason = "cả hai đã xong"; break
         if now >= hard:
@@ -177,9 +208,10 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--no-a", action="store_true", help="chỉ chạy B")
-    ap.add_argument("--raw-ids", action="store_true", help="giữ id mảnh gốc trong file B (mặc định id kiểu demo)")
+    ap.add_argument("--demo-ids", action="store_true", help="file B dùng id kiểu demo A1, B1 (mặc định giữ id mảnh gốc)")
+    ap.add_argument("--raw-ids", action="store_true", help=argparse.SUPPRESS)     # mặc định rồi, giữ để lệnh cũ vẫn chạy
     a = ap.parse_args()
-    r = run(os.path.abspath(a.input), a.output, a.time, a.workers, a.seed, use_a=not a.no_a, raw_ids=a.raw_ids)
+    r = run(os.path.abspath(a.input), a.output, a.time, a.workers, a.seed, use_a=not a.no_a, raw_ids=not a.demo_ids)
     print(json.dumps(r))
 
 
