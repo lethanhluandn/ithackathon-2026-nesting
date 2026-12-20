@@ -259,13 +259,13 @@ def predict_initial_n(
 ) -> tuple[int, float, OkModel | None] | None:
     """Return (n_pred, r_hat, OkModel) or None if ml_models.json is unavailable."""
     models = load_models()
-    if models is None or "nB_model" not in models:
+    if models is None or "n_model" not in models:
         return None
     f = feat_dict if feat_dict is not None else extract_features(instance)
     n_max = int(f["n_max"])
     if n_max <= 0:
         return 0, 0.0, None
-    nm = models["nB_model"]
+    nm = models["n_model"]
     x = np.array([f[k] for k in nm["features"]], dtype=np.float64)
     mean = np.asarray(nm["mean"], dtype=np.float64)
     scale = np.asarray(nm["scale"], dtype=np.float64)
@@ -274,5 +274,5 @@ def predict_initial_n(
     # Guard against out-of-distribution explosions
     r_hat = float(np.clip(r_raw, 0.45, 0.96))
     n_pred = max(1, min(n_max, int(round(r_hat * n_max))))
-    okm = OkModel(models["okB_model"], f) if "okB_model" in models else None
+    okm = OkModel(models["ok_model"], f) if "ok_model" in models else None
     return n_pred, r_hat, okm

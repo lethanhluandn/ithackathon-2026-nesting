@@ -1558,11 +1558,7 @@ struct Engine {
         std::vector<int>& out_var,
         std::vector<cInt>& out_tx,
         std::vector<cInt>& out_ty,
-        std::vector<int>& out_mask,
-        const int* seed_var = nullptr,
-        const cInt* seed_tx = nullptr,
-        const cInt* seed_ty = nullptr,
-        const int* seed_mask = nullptr
+        std::vector<int>& out_mask
     ) {
         ensure_cache();
         if (n_items <= 0) return 1;
@@ -1592,22 +1588,11 @@ struct Engine {
         // Initial warm start on [0, L]
         std::vector<int> best_var, best_mask;
         std::vector<cInt> best_tx, best_ty;
-        int ok = 0;
-        if (seed_var != nullptr) {
-            // Warm start from a layout built elsewhere (e.g. by the FFT solver): keep it as the incumbent.
-            best_var.assign(seed_var, seed_var + n_items);
-            best_tx.assign(seed_tx, seed_tx + n_items);
-            best_ty.assign(seed_ty, seed_ty + n_items);
-            best_mask.assign(seed_mask, seed_mask + n_items);
-            ok = 1;
-            for (int i = 0; i < n_items; ++i) if (!best_mask[i]) { ok = 0; break; }
-        } else {
-            ok = run_blf_internal(
-                order_type_id, n_items, alpha, init_beta, init_lam, init_yflip,
-                L, n_items + 1, false, init_var_limit, deadline, stop_flag,
-                best_var, best_tx, best_ty, best_mask
-            );
-        }
+        int ok = run_blf_internal(
+            order_type_id, n_items, alpha, init_beta, init_lam, init_yflip,
+            L, n_items + 1, false, init_var_limit, deadline, stop_flag,
+            best_var, best_tx, best_ty, best_mask
+        );
         if (ok) {
             out_var.swap(best_var);
             out_tx.swap(best_tx);
@@ -2134,44 +2119,6 @@ EXPORT int cpp_run_lns(
     int ok = eng->run_lns_internal(
         order_type_id, n_items, alpha, init_beta, init_lam, false,
         init_var_limit, seed, deadline, nullptr, pv, ptx, pty, pmask
-    );
-    for (int i = 0; i < n_items; ++i) {
-        out_var[i] = pv[i];
-        out_tx[i] = ptx[i];
-        out_ty[i] = pty[i];
-        out_placed_mask[i] = pmask[i];
-    }
-    return ok;
-}
-
-// Same as cpp_run_lns but starts from a given layout (variant id, tx, ty, placed flag per item).
-EXPORT int cpp_run_lns_seeded(
-    void* ptr,
-    const int* order_type_id,
-    int n_items,
-    double alpha,
-    int init_var_limit,
-    uint64_t seed,
-    double time_budget_ms,
-    const int* in_var,
-    const int64_t* in_tx,
-    const int64_t* in_ty,
-    const int* in_mask,
-    int* out_var,
-    int64_t* out_tx,
-    int64_t* out_ty,
-    int* out_placed_mask
-) {
-    Engine* eng = static_cast<Engine*>(ptr);
-    auto deadline = Clock::now() + std::chrono::milliseconds(static_cast<int64_t>(std::max(1.0, time_budget_ms)));
-    std::vector<int> pv, pmask;
-    std::vector<cInt> ptx, pty;
-    double init_beta = (init_var_limit == 4) ? 0.05 : 0.02;
-    double init_lam = (init_var_limit == 4) ? 0.12 : 0.18;
-    int ok = eng->run_lns_internal(
-        order_type_id, n_items, alpha, init_beta, init_lam, false,
-        init_var_limit, seed, deadline, nullptr, pv, ptx, pty, pmask,
-        in_var, reinterpret_cast<const cInt*>(in_tx), reinterpret_cast<const cInt*>(in_ty), in_mask
     );
     for (int i = 0; i < n_items; ++i) {
         out_var[i] = pv[i];

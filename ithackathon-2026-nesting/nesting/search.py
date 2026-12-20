@@ -11,9 +11,6 @@ import uuid
 from collections import Counter
 from typing import Any, Callable
 
-_STALL_FLOOR = float(os.environ.get("NEST_STALL_FLOOR", "0.25"))
-_STALL_FACTOR = float(os.environ.get("NEST_STALL_FACTOR", "1.0"))
-
 from .checker import check_solution, compute_set_area
 from .cpp_engine import CppNestingEngine, is_cpp_available
 from .geometry import PieceVariant, build_piece_variants, build_repair_variants, make_variant_for_piece
@@ -420,7 +417,12 @@ def _solve_with_cpp(
     deadline: float,
     early_stop: bool = True,
     on_improve: Callable[[int, list[dict[str, Any]]], None] | None = None,
+    floor_fn: Callable[[], int] | None = None,
 ) -> tuple[int, list[dict[str, Any]], list[tuple[int, bool]], float]:
+    ext_floor0 = floor_fn() if floor_fn is not None else 0
+    if ext_floor0 >= ub:
+        return 0, [], [], 0.0
+
     nvars, base_angles = build_piece_variants(
         instance,
         num_rotations=default_rotations,
@@ -513,7 +515,7 @@ def _solve_with_cpp(
         feat_dict = extract_features(instance)
         ml_res = predict_initial_n(instance, feat_dict=feat_dict)
         n_ml = ml_res[0] if ml_res is not None else None
-        okB_model = ml_res[2] if ml_res is not None else None
+        ok_model = ml_res[2] if ml_res is not None else None
 
         n_emp: int | None = None
         L_mm = float(instance["L"])
@@ -568,11 +570,21 @@ def _solve_with_cpp(
 
         # Stage 1: Fast Parallel C++ BLF Binary Search (singletons first so 4-var warm cache gives ~0.05s/iter)
         while lo < hi and time.perf_counter() < phase1_end:
+            ext_floor = floor_fn() if floor_fn is not None else 0
+            eff_lo = max(best_k, ext_floor)
+            if eff_lo >= ub:
+                break
+            if lo < eff_lo:
+                lo = eff_lo
+            if lo >= hi:
+                break
             if first:
                 mid = max(lo + 1, min(hi, pivot - 1 if pivot > lo + 1 else pivot))
                 first = False
             else:
-                mid = (lo + hi + 1) // 2
+                mid = max(eff_lo + 1, (lo + hi + 1) // 2)
+            if mid > hi:
+                break
             rem = max(0.05, phase1_end - time.perf_counter())
 
             sing_ord = build_instance_list(mid, instance, nvars, "area", boost=None, seed=seed)
@@ -709,7 +721,11 @@ def _solve_with_cpp(
         last_target = -1
 
         while best_k < ub and time.perf_counter() < deadline:
-            target_k = best_k + 1
+            ext_floor = floor_fn() if floor_fn is not None else 0
+            eff_best = max(best_k, ext_floor)
+            if eff_best >= ub:
+                break
+            target_k = eff_best + 1
             if target_k != last_target:
                 last_target = target_k
                 waves_at_target = 0
@@ -915,22 +931,11 @@ def _solve_with_cpp(
             if time.perf_counter() < deadline - 0.1:
                 attempts_log.append((target_k, False))
 
-            # Stage 3a: stall stop. n is decided first, time only breaks ties; the last improvement
-            # usually arrives early (median ~10 s of 60 s), so give up once the search has been silent
-            # for max(floor, stall_factor * time-to-best) seconds.
-            if early_stop and best_k > 0 and time_limit >= 25.0 and waves_at_target >= 3:
-                now_t = time.perf_counter() - t_start
-                stall = max(_STALL_FLOOR * time_limit, _STALL_FACTOR * best_time)
-                if now_t - best_time >= stall:
-                    if verbose:
-                        print(f"[Stage 3 stall_stop] best_k={best_k} best@{best_time:.1f}s now={now_t:.1f}s stall={stall:.1f}s")
-                    break
-
             # Stage 3: Strict n-First Confidence-Gated Early Stop for runtime tie-breaker
             if early_stop and best_k > 0 and time_limit >= 25.0:
                 elapsed_t = time.perf_counter() - target_start_t
                 if waves_at_target >= 4 and elapsed_t >= min(18.0, 0.30 * time_limit):
-                    p_ok = okB_model.prob_at(target_k) if okB_model is not None else 0.5
+                    p_ok = ok_model.prob_at(target_k) if ok_model is not None else 0.5
                     if min_ext_ratio > 1.06 and min_unp_frac > 0.03 and p_ok < 0.08:
                         if verbose:
                             print(
@@ -957,6 +962,7 @@ def solve_instance(
     use_cpp: bool = True,
     early_stop: bool = True,
     on_improve: Callable[[int, list[dict[str, Any]]], None] | None = None,
+    floor_fn: Callable[[], int] | None = None,
 ) -> dict[str, Any]:
     """Solve an instance within time_limit seconds and return validated solution & stats."""
     t_start = time.perf_counter()
@@ -1000,6 +1006,7 @@ def solve_instance(
             deadline=deadline,
             early_stop=early_stop,
             on_improve=on_improve,
+            floor_fn=floor_fn,
         )
         clean_placements, chk = _sanitize_solution(instance, best_placements, verbose=verbose)
         return {

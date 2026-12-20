@@ -3,7 +3,7 @@
 The model learns the ratio r = n / n_max (n found by the solver) and predicts n = r_hat * n_max.
 Any error (missing model file) -> None, and the solver falls back to the old ladder.
 """
-import math, os
+import json, math, os
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -52,21 +52,31 @@ def features(inp):
 
 
 _MODEL = None
+_MODEL_MTIME = None
 
 
-def predict(inp):
+def _load_model():
+    global _MODEL, _MODEL_MTIME
+    if not os.path.exists(MODEL):
+        return None
+    mt = os.path.getmtime(MODEL)
+    if _MODEL is None or _MODEL_MTIME != mt:
+        with open(MODEL, encoding="utf-8") as fh:
+            m = json.load(fh)
+        _MODEL = {k: np.array(m[k]) for k in ("mean", "scale", "coef")} | {"intercept": float(m["intercept"])}
+        _MODEL_MTIME = mt
+    return _MODEL
+
+
+def predict(inp, feat=None):
     """Return (n_pred, r_hat) or None."""
-    global _MODEL
     try:
-        if _MODEL is None:
-            if not os.path.exists(MODEL):
-                return None
-            import json
-            m = json.load(open(MODEL, encoding="utf-8"))
-            _MODEL = {k: np.array(m[k]) for k in ("mean", "scale", "coef")} | {"intercept": float(m["intercept"])}
-        f = features(inp)
-        x = (np.array([f[k] for k in FEATS]) - _MODEL["mean"]) / _MODEL["scale"]
-        r = float(x @ _MODEL["coef"] + _MODEL["intercept"])
+        model = _load_model()
+        if model is None:
+            return None
+        f = feat if feat is not None else features(inp)
+        x = (np.array([f[k] for k in FEATS]) - model["mean"]) / model["scale"]
+        r = float(x @ model["coef"] + model["intercept"])
         r = min(max(r, 0.05), 1.0)
         return max(1, min(f["n_max"], int(math.floor(r * f["n_max"] + 0.5)))), r
     except Exception:

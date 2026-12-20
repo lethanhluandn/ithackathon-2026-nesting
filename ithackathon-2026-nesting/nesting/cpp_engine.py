@@ -100,25 +100,6 @@ def _load_lib() -> ctypes.CDLL | None:
     ]
     lib.cpp_run_lns.restype = c_int
 
-    lib.cpp_run_lns_seeded.argtypes = [
-        c_void_p,
-        POINTER(c_int),
-        c_int,
-        c_double,
-        c_int,
-        c_uint64,
-        c_double,
-        POINTER(c_int),
-        POINTER(c_int64),
-        POINTER(c_int64),
-        POINTER(c_int),
-        POINTER(c_int),
-        POINTER(c_int64),
-        POINTER(c_int64),
-        POINTER(c_int),
-    ]
-    lib.cpp_run_lns_seeded.restype = c_int
-
     lib.cpp_run_batch.argtypes = [
         c_void_p,
         c_int,
@@ -183,7 +164,6 @@ class CppNestingEngine:
         self.piece_ids = list(piece_ids)
         self.pid_to_tid = {pid: idx for idx, pid in enumerate(self.piece_ids)}
         self.all_variants: list[PieceVariant] = []
-        self.vid_by_obj: dict[int, int] = {}
         self._ptr = lib.create_engine(self.L_int, self.W_int, len(self.piece_ids))
 
         try:
@@ -221,7 +201,6 @@ class CppNestingEngine:
             n_verts,
         )
         self.all_variants.append(v)
-        self.vid_by_obj[id(v)] = vid
         return vid
 
     def close(self) -> None:
@@ -398,52 +377,6 @@ class CppNestingEngine:
         placements = self._decode_placements(instances, out_var, out_tx, out_ty, mask=out_mask)
         unplaced = [instances[i] for i in range(n) if out_mask[i] == 0]
         return {"success": bool(ok), "placements": placements, "unplaced": unplaced}
-
-    def run_lns_seeded(
-        self,
-        instances: list[tuple[int, str]],
-        in_var: np.ndarray,
-        in_tx: np.ndarray,
-        in_ty: np.ndarray,
-        in_mask: np.ndarray,
-        objective: str = "left",
-        alpha: float | None = None,
-        init_var_limit: int = 0,
-        seed: int = 42,
-        time_budget_s: float = 8.0,
-    ) -> dict[str, Any]:
-        """Tháo vùng rồi xếp lại (LNS) bắt đầu từ bố cục có sẵn (variant id, tx, ty, đã đặt) thay vì xếp mới."""
-        n = len(instances)
-        order = np.ascontiguousarray(self._encode_order(instances), dtype=np.int32)
-        iv = np.ascontiguousarray(in_var, dtype=np.int32)
-        itx = np.ascontiguousarray(in_tx, dtype=np.int64)
-        ity = np.ascontiguousarray(in_ty, dtype=np.int64)
-        im = np.ascontiguousarray(in_mask, dtype=np.int32)
-        out_var = np.empty(n, dtype=np.int32)
-        out_tx = np.empty(n, dtype=np.int64)
-        out_ty = np.empty(n, dtype=np.int64)
-        out_mask = np.empty(n, dtype=np.int32)
-        alpha_val = _resolve_alpha(objective, alpha)
-        ok = self.lib.cpp_run_lns_seeded(
-            self._ptr,
-            order.ctypes.data_as(POINTER(c_int)),
-            n,
-            float(alpha_val),
-            int(init_var_limit),
-            int(seed),
-            float(time_budget_s * 1000.0),
-            iv.ctypes.data_as(POINTER(c_int)),
-            itx.ctypes.data_as(POINTER(c_int64)),
-            ity.ctypes.data_as(POINTER(c_int64)),
-            im.ctypes.data_as(POINTER(c_int)),
-            out_var.ctypes.data_as(POINTER(c_int)),
-            out_tx.ctypes.data_as(POINTER(c_int64)),
-            out_ty.ctypes.data_as(POINTER(c_int64)),
-            out_mask.ctypes.data_as(POINTER(c_int)),
-        )
-        placements = self._decode_placements(instances, out_var, out_tx, out_ty, mask=out_mask)
-        return {"success": bool(ok), "placements": placements, "var": out_var, "tx": out_tx, "ty": out_ty,
-                "mask": out_mask}
 
     def run_batch(
         self,

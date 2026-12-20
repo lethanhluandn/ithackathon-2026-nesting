@@ -1,41 +1,42 @@
-# Private folders
-docstry/
+﻿# Data & local datasets
 ITHackathon/
+data/
+*.zip
 
-# Claude Code
-.claude/
-
-# Node
-node_modules/
-dist/
-.expo/
-.next/
-
-# Python
+# Virtual environments & caches
+.venv*/
 __pycache__/
-*.pyc
-venv/
-.venv/
+*.py[cod]
+*.class
+.pytest_cache/
 
-# Env / secrets
-.env
-.env.*
+# Compiled binaries & build artifacts
+*.dll
+*.so
+*.dylib
+*.pdb
+*.lib
+*.exp
+*.o
+*.obj
 
-# OS / IDE
+# Temporary files, checkpoints & experiment dumps
+*.tmp
+*.ckpt.jsonl
+export/
+ab/
+results/runs/
+results/placements/
+*.out.json
+*.real.json
+
+# Node / Tauri UI build artifacts
+app/node_modules/
+app/dist/
+app/tsconfig.tsbuildinfo
+app/src-tauri/target/
+
+# OS & editor
 .DS_Store
 Thumbs.db
 .vscode/
-.idea/
-
-# Office lock files
-~$*
-
-
-# packaged data exports (large)
-export/*.zip
-writedocs/
-# Ho so ca nhan va tai lieu cua ben thu ba: giu tren may, khong dua len kho cong khai
-docs/proposalAB.pdf
-ref/
-01 - *.doc
-export/autosave/

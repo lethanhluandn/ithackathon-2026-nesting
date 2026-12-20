@@ -7,7 +7,7 @@ model's confidence decides, instead of a fixed +4. One predict call for all cand
 Trained by ml/train_ok.py from every attempt in the solver logs (ml/data/labels.jsonl).
 Any error (missing ml/ok_model.json) -> None, and the solver keeps the fixed +4 rule.
 """
-import os, re
+import json, os, re
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -56,6 +56,7 @@ class OkModel:
     def p(self, ns):
         """Unconditional P(OK) for each n in ns."""
         z = ((design(rows(self.f, ns)) - self.m["mean"]) / self.m["scale"]) @ self.m["coef"] + self.m["intercept"]
+        z = np.clip(z, -40.0, 40.0)
         return 1.0 / (1.0 + np.exp(-z))
 
     def start(self, conf=0.8):
@@ -79,18 +80,29 @@ class OkModel:
 
 
 _MODEL = None
+_MODEL_MTIME = None
 
 
-def load(inp):
+def _load_model():
+    global _MODEL, _MODEL_MTIME
+    if not os.path.exists(MODEL):
+        return None
+    mt = os.path.getmtime(MODEL)
+    if _MODEL is None or _MODEL_MTIME != mt:
+        with open(MODEL, encoding="utf-8") as fh:
+            m = json.load(fh)
+        _MODEL = {k: np.array(m[k]) for k in ("mean", "scale", "coef")} | {"intercept": float(m["intercept"])}
+        _MODEL_MTIME = mt
+    return _MODEL
+
+
+def load(inp, feat=None):
     """OkModel for this instance, or None."""
-    global _MODEL
     try:
-        if _MODEL is None:
-            if not os.path.exists(MODEL):
-                return None
-            import json
-            m = json.load(open(MODEL, encoding="utf-8"))
-            _MODEL = {k: np.array(m[k]) for k in ("mean", "scale", "coef")} | {"intercept": float(m["intercept"])}
-        return OkModel(_MODEL, npred.features(inp))
+        model = _load_model()
+        if model is None:
+            return None
+        f = feat if feat is not None else npred.features(inp)
+        return OkModel(model, f)
     except Exception:
         return None

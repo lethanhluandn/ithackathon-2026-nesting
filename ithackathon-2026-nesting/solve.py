@@ -11,16 +11,27 @@ from nesting.io_utils import load_instance, save_solution
 from nesting.search import solve_instance
 
 
-def replace_retry(src, dst, tries: int = 100) -> None:
-    """os.replace, thử lại khi tệp đích đang được tiến trình khác đọc (Windows báo PermissionError)."""
-    for i in range(tries):
+def _atomic_save(
+    tmp_path: Path,
+    out_path: Path,
+    pls: list[dict],
+    instance: dict,
+    demo_piece_ids: bool,
+) -> None:
+    save_solution(
+        tmp_path,
+        pls,
+        instance=instance,
+        demo_piece_ids=demo_piece_ids,
+    )
+    for attempt in range(50):
         try:
-            os.replace(src, dst)
+            os.replace(tmp_path, out_path)
             return
         except PermissionError:
-            if i == tries - 1:
+            if attempt == 49:
                 raise
-            time.sleep(0.02)
+            time.sleep(0.015)
 
 
 def main() -> None:
@@ -55,24 +66,33 @@ def main() -> None:
         action="store_true",
         help="Disable confidence-gated early stopping and run full time budget",
     )
+    parser.add_argument(
+        "--floor",
+        default=None,
+        help="Optional path to shared floor file holding best n reached by peer solver (hybrid mode)",
+    )
     parser.add_argument("--verbose", action="store_true", help="Print progress logs")
     args = parser.parse_args()
 
     instance = load_instance(args.input)
     out_path = Path(args.output)
     tmp_path = out_path.with_suffix(".json.tmp")
+    saved_k = {"k": -1}
 
-    saved_k = {"k": None}   # số bộ của lần ghi gần nhất do cải thiện; dùng để không ghi đè lần cuối khi kết thúc
+    def _read_floor() -> int:
+        if not args.floor:
+            return 0
+        try:
+            with open(args.floor, encoding="utf-8") as fh:
+                return int(fh.read().strip())
+        except (OSError, ValueError):
+            return 0
 
     def _on_improve(k_val: int, pls: list[dict]) -> None:
+        if k_val <= saved_k["k"]:
+            return
+        _atomic_save(tmp_path, out_path, pls, instance, demo_piece_ids=not args.raw_ids)
         saved_k["k"] = k_val
-        save_solution(
-            tmp_path,
-            pls,
-            instance=instance,
-            demo_piece_ids=not args.raw_ids,
-        )
-        replace_retry(tmp_path, out_path)
 
     result = solve_instance(
         instance=instance,
@@ -86,17 +106,13 @@ def main() -> None:
         demo_compat=args.demo_compat,
         early_stop=not args.no_early_stop,
         on_improve=_on_improve,
+        floor_fn=_read_floor if args.floor else None,
     )
-    # Ghi lần cuối chỉ khi tệp chưa có lời giải tốt nhất: nếu lần cải thiện cuối đã ghi đúng số bộ này
-    # thì giữ nguyên tệp, để thời điểm sửa tệp = thời điểm tìm ra lời giải tốt nhất (hybrid.py dùng mốc này).
-    if saved_k["k"] != result["n"] or not out_path.exists():
-        save_solution(
-            tmp_path,
-            result["placements"],
-            instance=instance,
-            demo_piece_ids=not args.raw_ids,
-        )
-        replace_retry(tmp_path, out_path)
+    # Only write at exit if n strictly improved over what _on_improve saved (or file does not exist yet).
+    # Prevents bumping out_path mtime when best_k did not increase (fixes hybrid t_B measurement).
+    if result["n"] > saved_k["k"] or not out_path.exists():
+        _atomic_save(tmp_path, out_path, result["placements"], instance, demo_piece_ids=not args.raw_ids)
+        saved_k["k"] = result["n"]
     print(
         f"n={result['n']}/{result['UB']} | util={result['utilization']*100:.2f}% | "
         f"WA={result['WA']:.2f} mm2 | valid={result['valid']} | time={result['runtime']:.2f}s"

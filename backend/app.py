@@ -128,7 +128,7 @@ def _solve_thread(job_id, req):
                 return n
 
             log = lambda m: q.put({"type": "log", "msg": f"[{time.time()-t0:5.1f}s] {m}"})
-            info = hybrid.run(inp_path, out_path, req.time_limit, workers=4, seed=0, use_a=True, raw_ids=True,
+            info = hybrid.run(inp_path, out_path, req.time_limit, workers=None, seed=0, use_a="auto", raw_ids=True,
                               on_progress=on_progress, log=log, cancel=cancel,
                               on_status=lambda st: q.put({"type": "status", **st}))
             out = json.load(open(out_path, encoding="utf8")) if os.path.exists(out_path) else {"placements": []}
